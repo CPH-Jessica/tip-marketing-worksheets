@@ -280,7 +280,7 @@
 
             <div class="step-card">
                 <h3>Step 2: Install Your Preferences</h3>
-                <p>Now paste your preferences from Lesson 3 into Claude. Go to <strong>Settings → Personal Preferences</strong> and paste the full text. Save it.</p>
+                <p>Now paste your preferences from Lesson 3 into Claude. Click your initials in the lower left, then go to <strong>Settings › Your Claude</strong> and paste it into the <strong>Instructions</strong> box (older layout: <strong>Settings › Account › Instructions for Claude</strong>). Paste the full text and save it.</p>
             </div>
 
             <div class="step-card">
@@ -419,7 +419,7 @@
                 </div>
                 <div class="trouble-body">
                     <p>Two possible causes: your preferences didn't save, or you continued the old conversation instead of starting a new one.</p>
-                    <p><strong>Fix:</strong> Go to Settings → Personal Preferences and verify your text is there. Then start a completely new conversation — not the same chat window. Preferences only load at the start of a new conversation.</p>
+                    <p><strong>Fix:</strong> Go to Settings › Your Claude › Instructions and check that your text is there. Then start a completely new conversation — not the same chat window. Instructions load at the start of a new conversation.</p>
                 </div>
             </div>
         </div>
@@ -493,5 +493,22 @@
             item.classList.toggle('open');
         }
     </script>
+<script>
+/* Foundations of Claude autosave: keeps your answers in this browser. */
+(function(){
+  var KEY='foc-autosave:'+location.pathname.split('/').pop();
+  function fields(){ return Array.prototype.slice.call(document.querySelectorAll('input,textarea,select')).filter(function(el){ var t=(el.type||'').toLowerCase(); return ['file','button','submit','reset','password','hidden'].indexOf(t)<0; }); }
+  function keyOf(el,i){ if(el.id) return '#'+el.id; if(el.type==='radio') return 'r:'+el.name+':'+el.value; if(el.name) return 'n:'+el.name; return 'i:'+i; }
+  function save(){ var d={}; fields().forEach(function(el,i){ var k=keyOf(el,i); d[k]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value; }); try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
+  function restore(){ var d; try{ d=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ d=null; } if(!d) return;
+    fields().forEach(function(el,i){ var k=keyOf(el,i); if(!(k in d)) return;
+      if(el.type==='checkbox'||el.type==='radio'){ if(el.checked!==d[k]){ el.checked=d[k]; el.dispatchEvent(new Event('change',{bubbles:true})); } }
+      else if(el.value!==d[k]){ el.value=d[k]; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); } }); }
+  var t; function later(){ clearTimeout(t); t=setTimeout(save,300); }
+  document.addEventListener('input',later,true); document.addEventListener('change',later,true);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(restore,200); }); else setTimeout(restore,200);
+})();
+</script>
+<p style="text-align:center;font-size:12px;color:#8a8378;margin:24px auto 16px;font-family:Arial,sans-serif;">© 2026 Jessica Waldron · The Invisible Pen. All rights reserved.</p>
 </body>
 </html>

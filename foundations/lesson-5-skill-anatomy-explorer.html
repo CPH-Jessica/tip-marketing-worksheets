@@ -260,7 +260,7 @@
                     <strong>Layer 3: Projects (Part 4)</strong>
                     <span>A workspace where skills and context come together</span>
                 </div>
-                <div class="layer-detail" id="detail-3">Projects are dedicated workspaces in Claude's desktop app. You attach skills, upload manuscripts, and everything stays organized. One project for each pen name or book. Coming in Part 4.</div>
+                <div class="layer-detail" id="detail-3">Projects are dedicated workspaces in Claude, on the website, the desktop app, or your phone. You attach skills, upload manuscripts, and everything stays organized. One project for each pen name or book. Coming in Part 4.</div>
 
                 <div class="layer layer-2" onclick="toggleLayer(this)">
                     <strong>Layer 2: Skills (This Week)</strong>
@@ -479,5 +479,22 @@
             }
         }
     </script>
+<script>
+/* Foundations of Claude autosave: keeps your answers in this browser. */
+(function(){
+  var KEY='foc-autosave:'+location.pathname.split('/').pop();
+  function fields(){ return Array.prototype.slice.call(document.querySelectorAll('input,textarea,select')).filter(function(el){ var t=(el.type||'').toLowerCase(); return ['file','button','submit','reset','password','hidden'].indexOf(t)<0; }); }
+  function keyOf(el,i){ if(el.id) return '#'+el.id; if(el.type==='radio') return 'r:'+el.name+':'+el.value; if(el.name) return 'n:'+el.name; return 'i:'+i; }
+  function save(){ var d={}; fields().forEach(function(el,i){ var k=keyOf(el,i); d[k]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value; }); try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
+  function restore(){ var d; try{ d=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ d=null; } if(!d) return;
+    fields().forEach(function(el,i){ var k=keyOf(el,i); if(!(k in d)) return;
+      if(el.type==='checkbox'||el.type==='radio'){ if(el.checked!==d[k]){ el.checked=d[k]; el.dispatchEvent(new Event('change',{bubbles:true})); } }
+      else if(el.value!==d[k]){ el.value=d[k]; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); } }); }
+  var t; function later(){ clearTimeout(t); t=setTimeout(save,300); }
+  document.addEventListener('input',later,true); document.addEventListener('change',later,true);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(restore,200); }); else setTimeout(restore,200);
+})();
+</script>
+<p style="text-align:center;font-size:12px;color:#8a8378;margin:24px auto 16px;font-family:Arial,sans-serif;">© 2026 Jessica Waldron · The Invisible Pen. All rights reserved.</p>
 </body>
 </html>
