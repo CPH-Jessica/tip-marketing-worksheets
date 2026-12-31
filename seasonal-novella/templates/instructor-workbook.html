@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSTRUCTOR — {{WORKSHOP_NAME}} & Five-Week Write-Along | The Invisible Pen</title>
+<style>
+  :root {
+    /* The Invisible Pen brand — teal & gold, matched to the community banner */
+    --coral: #C9973B;        /* rich gold — accents */
+    --coral-dark: #A87A28;   /* deep gold — emphasis text */
+    --navy: #0E3E47;         /* deep teal — headers & headings */
+    --cream: #FBF8F1;        /* warm ivory background */
+    --gold: #D4A853;
+    --gold-light: #ecdcae;
+    --sage: #4E8578;         /* muted teal-green — small labels */
+    --text: #2D2D2D;
+    --gray: #666;
+    --light-gray: #ece7df;
+    --border: #D4CFC7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; background: var(--cream); color: var(--text); line-height: 1.65; }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+  header { background: var(--navy); color: white; padding: 34px 24px; text-align: center; border-bottom: 4px solid var(--gold); }
+  header .brand { color: var(--gold); font-size: 0.8em; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px; }
+  header .kicker { color: var(--coral); font-size:0.85em; text-transform:uppercase; letter-spacing:2px; }
+  header h1 { font-size: 2em; letter-spacing: 0.5px; margin:6px 0; }
+  header .subtitle { color: #cfd6e2; font-size: 1em; margin-top: 8px; font-style: italic; }
+  .teach-badge { display:inline-block; margin-top:14px; background: var(--gold); color: var(--navy); font-size:0.72em; letter-spacing:2px; text-transform:uppercase; padding:5px 14px; border-radius:20px; font-weight:bold; }
+
+  nav.toc { position: sticky; top: 0; background: rgba(255,248,240,0.96); backdrop-filter: blur(4px); border-bottom:1px solid var(--border); padding:10px 20px; z-index:20; font-size:0.82em; }
+  nav.toc .inner { max-width:900px; margin:0 auto; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; }
+  nav.toc a { color: var(--navy); text-decoration:none; border-bottom:2px solid transparent; padding-bottom:2px; }
+  nav.toc a:hover { border-color: var(--coral); color: var(--coral-dark); }
+  nav.toc .clock { margin-left:auto; font-weight:bold; color:var(--coral-dark); font-size:1.05em; display:none; }
+
+  .section { background: white; border-radius: 8px; padding: 26px 30px; margin: 22px 0; border: 1px solid var(--light-gray); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .section > h2 { color: var(--navy); font-size: 1.5em; margin-bottom: 4px; border-bottom: 2px solid var(--coral); padding-bottom: 8px; }
+  h3 { color: var(--coral-dark); font-size:1.12em; margin:20px 0 6px; }
+  p { margin-bottom: 10px; }
+  ul, ol { margin: 6px 0 12px 22px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--navy); }
+  .helptext { color: var(--gray); font-size: 0.93em; margin: 6px 0 12px; }
+
+  label { display:block; font-weight:bold; margin:12px 0 5px; font-size:0.95em; }
+  input[type="text"], input[type="date"], input[type="time"] { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:5px; font-size:1em; font-family:inherit; background:var(--cream); color:var(--text); }
+  input:focus { outline:none; border-color:var(--coral); box-shadow:0 0 0 2px rgba(201,151,59,0.25); }
+  .form-row { display:flex; gap:18px; flex-wrap:wrap; }
+  .form-row > div { flex:1; min-width:200px; }
+
+  /* Checklists */
+  .check { display:flex; align-items:flex-start; gap:10px; padding:9px 12px; border-radius:7px; cursor:pointer; transition:background 0.15s; }
+  .check:hover { background:var(--cream); }
+  .check input { margin-top:5px; accent-color: var(--coral); width:17px; height:17px; cursor:pointer; }
+  .check .ct { flex:1; }
+  .check .ct b { color:var(--navy); }
+  .check .ct .sub { display:block; color:var(--gray); font-size:0.88em; }
+  .check.done .ct { opacity:0.55; }
+  .check.done .ct b { text-decoration: line-through; }
+  .progress { height:10px; background:var(--light-gray); border-radius:6px; overflow:hidden; margin:8px 0 4px; }
+  .progress .bar { height:100%; background: linear-gradient(90deg, var(--coral), var(--gold)); width:0; transition: width 0.3s; }
+  .progress-label { font-size:0.82em; color:var(--gray); margin-bottom:8px; }
+
+  /* Timer */
+  .timerbox { background:var(--navy); color:white; border-radius:10px; padding:20px 24px; margin:14px 0; text-align:center; }
+  .timerbox .elapsed { font-size:2.4em; font-weight:bold; color:var(--gold); font-variant-numeric: tabular-nums; }
+  .timerbox .cue { color:#cfd6e2; font-size:0.95em; margin-top:4px; }
+  .timerbox .cue b { color:white; }
+  .btn { background: var(--navy); color: white; border: 2px solid var(--gold); padding: 12px 26px; border-radius: 6px; font-size: 1em; cursor: pointer; font-family: inherit; margin: 6px 4px 0; }
+  .btn:hover { background: #16545F; }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background:#c1962f; }
+  .btn-ghost { background:transparent; border:2px solid var(--coral); color:var(--coral); padding:10px 24px; }
+  .btn-ghost:hover { background:rgba(232,115,90,0.1); }
+
+  /* Beats */
+  .beat { border-left:4px solid var(--gold); background:#fffdf8; border-radius:0 8px 8px 0; padding:14px 18px; margin:16px 0; transition: box-shadow 0.3s, border-color 0.3s; }
+  .beat.now { border-left-color: var(--coral); box-shadow: 0 0 0 3px rgba(201,151,59,0.4); background:#fdf7ea; }
+  .beat.donebeat { opacity:0.6; }
+  .beat .beathead { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .beat .time { display:inline-block; background:var(--navy); color:white; font-size:0.72em; letter-spacing:1px; padding:3px 10px; border-radius:12px; }
+  .beat.now .time { background:var(--coral); }
+  .beat .beathead h3 { margin:0; flex:1; }
+  .beat .beathead label.donechk { display:flex; align-items:center; gap:6px; font-size:0.8em; color:var(--gray); font-weight:normal; margin:0; cursor:pointer; }
+  .beat .beathead label.donechk input { accent-color: var(--sage); width:16px; height:16px; }
+  .say, .do, .ask { border-radius:6px; padding:10px 14px; margin:8px 0; font-size:0.97em; }
+  .say { background:#fbf3e2; border-left:3px solid var(--coral); }
+  .do  { background:#eef4ef; border-left:3px solid var(--sage); }
+  .ask { background:#f2ecfb; border-left:3px solid #7b64ab; }
+  .say .lbl, .do .lbl, .ask .lbl { display:block; font-size:0.7em; font-weight:bold; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:3px; }
+  .say .lbl { color:var(--coral-dark); }
+  .do .lbl  { color:#4a7a52; }
+  .ask .lbl { color:#6b5b8a; }
+  .say .quote { font-style:italic; }
+
+  .qa { margin:10px 0; }
+  .qa .q { font-weight:bold; color:var(--navy); }
+  .qa .a { color:var(--text); margin-left:2px; }
+
+  .callout-box { background:var(--navy); color:#f4f1ea; border-radius:8px; padding:18px 22px; margin:16px 0; }
+  .callout-box h3 { color:var(--gold); margin-top:0; }
+  .callout-box a { color:var(--gold-light); }
+
+  .linkbtn { display:inline-block; background:var(--coral); color:white; text-decoration:none; padding:9px 18px; border-radius:6px; font-size:0.9em; margin:4px 6px 4px 0; }
+  .linkbtn:hover { background:var(--coral-dark); }
+  .linkbtn.gold { background:var(--gold); color:var(--navy); }
+  .linkbtn.navy { background:var(--navy); }
+
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:0.92em; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--light-gray); vertical-align:top; }
+  th { background:var(--navy); color:white; font-size:0.85em; letter-spacing:0.5px; }
+  tr:nth-child(even) td { background:var(--cream); }
+
+  .savebar { text-align:center; font-size:0.8em; color:var(--gray); margin-top:6px; }
+  .savebar a { color:var(--coral); cursor:pointer; }
+  footer { text-align: center; padding: 24px; color: var(--gray); font-size: 0.85em; border-top: 2px solid var(--gold-light); margin-top: 30px; }
+  .print-wrap { text-align:center; margin: 26px 0; }
+
+  /* Teaching worksheets and responsive agendas */
+  select, textarea { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:5px; font:inherit; background:var(--cream); color:var(--text); }
+  textarea { resize:vertical; min-height:72px; }
+  select:focus, textarea:focus, button:focus-visible, a:focus-visible { outline:2px solid var(--navy); outline-offset:3px; }
+  .callout-box strong { color:var(--gold-light); }
+  .table-scroll { overflow-x:auto; }
+  caption { text-align:left; color:var(--gray); margin:8px 0; }
+  tbody th { background:var(--cream); color:var(--navy); min-width:115px; }
+  .section { scroll-margin-top:110px; }
+  .print-only { display:none; }
+  .reset-link { background:none; border:0; color:var(--coral-dark); text-decoration:underline; font:inherit; cursor:pointer; padding:4px; }
+  .timerbox .btn-ghost { color:var(--gold-light); }
+  @media (max-width:600px) {
+    .container { padding:10px; }
+    .section { padding:20px 16px; }
+    header h1 { font-size:1.6em; }
+    nav.toc { position:static; padding:10px; }
+    .section { scroll-margin-top:12px; }
+    .form-row > div { min-width:0; flex-basis:100%; }
+    .beat { padding:12px; }
+    #course table { min-width:680px; }
+  }
+  @media print {
+    nav.toc, .print-wrap, .no-print, .btn, .savebar, .timerbox { display:none !important; }
+    body { background:white; font-size:10.5pt; }
+    .section { box-shadow:none; border:1px solid #ccc; page-break-inside:auto; }
+    #beats, #sessionSummary { display:none; }
+    .print-only { display:block; }
+    .print-agenda { break-before:page; }
+    .table-scroll { overflow:visible; }
+    input, textarea, select { background:white; }
+    .section h2, h3 { break-after:avoid; }
+    tr { break-inside:avoid; }
+    header { background:white; color:var(--navy); border-bottom:3px solid var(--gold); }
+    header .brand, header .subtitle { color:var(--navy); }
+    .callout-box { background:white; color:var(--navy); border:2px solid var(--navy); }
+    .callout-box h3 { color:var(--coral-dark); }
+    .beat, .say, .do, .ask { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">The Invisible Pen</div>
+  <div class="kicker">Instructor Command Center &mdash; Not for Students</div>
+  <h1>{{WORKSHOP_NAME}} &amp; Write-Along</h1>
+  <div class="subtitle">Five Thursday writing classes: {{DATE_LIST}}</div>
+  <div class="teach-badge">Your Script, Timer &amp; Checklists</div>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <a href="#setup">Setup</a>
+    <a href="#course">Five-Week Plan</a>
+    <a href="#project">Project Choice</a>
+    <a href="#prechecks">Pre-flight</a>
+    <a href="#runofshow">Run of Show</a>
+    <a href="#coaching">Screen Coaching</a>
+    <a href="#progress">Progress</a>
+    <a href="#chat">Chat Prompts</a>
+    <a href="#qa">Q&amp;A Cheat Sheet</a>
+    <a href="#after">After-Show</a>
+    <a href="#links">Links</a>
+    <span class="clock" id="navClock">00:00</span>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- SETUP -->
+  <div class="section" id="setup">
+    <h2>&#128197; Session Setup</h2>
+    <p class="helptext">Choose the agenda below, then check the date, Eastern start time, and teaching location. Notes and checkmarks save in this browser.</p>
+    <div class="form-row">
+      <div><label for="sDate">Session date</label><input type="date" id="sDate"></div>
+      <div><label for="sTime">Start time (Eastern)</label><input type="time" id="sTime"></div>
+      <div><label for="sWhere">Where you're going live</label><input type="text" id="sWhere" placeholder="Skool live / Zoom link"></div>
+    </div>
+    <div class="callout-box">
+      <h3>The one-sentence promise</h3>
+      <p>&ldquo;Choose your {{BOOK}}. Across five 90-minute classes, we will work toward a {{DRAFT_MD}} draft, review or revise it in our {{C5_MD}} final class, and leave each time with progress on the page and one clear next step.&rdquo;</p>
+    </div>
+  </div>
+
+  <!-- COURSE MAP -->
+  <div class="section" id="course">
+    <h2>Five Weeks, One {{BOOK_TITLE_CASE}}</h2>
+    <p><strong>Class 1 starts {{C1_LONG}}, {{TIME_PM}}.</strong> Introduce the course, choose and scope a {{BOOK}}, and begin writing in this first class. The remaining four classes are Thursdays, {{REST_DATES}}.</p>
+    <p class="helptext"><strong>Confirmed class length:</strong> all five write-along sessions are 90 minutes, {{TIME_PM}}. Use America/New_York for all class times, including after the {{CLOCK_CHANGE_MONTH}} clock change.</p>
+    <div class="table-scroll" role="region" aria-label="Five-week course schedule" tabindex="0">
+      <table>
+        <caption>Class dates &middot; {{YEAR}} &middot; {{TIME_PM}}</caption>
+        <thead><tr><th scope="col">Class</th><th scope="col">Focus &amp; in-class work</th><th scope="col">Leave with</th><th scope="col">Between classes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 &middot; {{C1_SHORT}}</th><td>Choose and scope a {{BOOK}}; start drafting or revising.</td><td>A novella brief, personal drafting plan, and a new or revised scene segment.</td><td>By {{C2_S}}: complete two small work blocks; bring one passage or question. The first gap is one week.</td></tr>
+          <tr><th scope="row">2 &middot; {{C2_SHORT}}</th><td>Make the {{HOL}} affect a character's choices; build the next scene.</td><td>A drafted or revised scene with a clear want, obstacle, and turn.</td><td>By {{C3_S}}: repeat the pace that actually worked; draft the next scene or repair one chosen issue.</td></tr>
+          <tr><th scope="row">3 &middot; {{C3_SHORT}}</th><td>Work through the middle, missing connections, or a revision bottleneck.</td><td>A repaired story link, new or revised pages, and a realistic remaining-work list.</td><td>By {{C4_S}}: tackle the highest-priority gap; adjust scope if needed. Do not double homework to catch up.</td></tr>
+          <tr><th scope="row">4 &middot; {{C4_SHORT}}</th><td>Move toward an ending or finish a focused revision pass.</td><td>Progress on an ending or priority scene, plus a short quality-check list.</td><td>By {{DRAFT_S}}: aim to finish the novella draft; review one passage aloud and list remaining editing and production work.</td></tr>
+          <tr><th scope="row">5 &middot; {{C5_SHORT}}</th><td>Review the novella draft; finish or revise the most useful passage and plan the next stage.</td><td>A {{BOOK}} draft to review, a stronger passage, and an individual editing and release plan.</td><td>After class: follow the individual completion, editing, or release plan; no further class is assumed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout-box">
+      <h3>Course access &amp; enrollment</h3>
+      <p><strong>{{PRICE}} for the whole five-class course for non-Premium members; included for Premium members.</strong> Non-Premium members can <a href="{{CHECKOUT_URL}}" target="_blank" rel="noopener">enroll through Payhip for {{PRICE}} one-time</a>. Premium members do not need to purchase; their joining instructions are coming soon. An email inquiry is not enrollment, a paid-seat reservation, or payment confirmation.</p>
+      <p>Honor previously promised {{C1_MD}} replay access. New course participants receive the {{C1_MD}} replay; do not invent replay promises for the other classes. Keep premium toolkit access as already published.</p>
+    </div>
+    <div class="do"><span class="lbl">Protect the work time</span>Every write-along includes two quiet 25- and 20-minute writing/revision blocks, a five-minute break, and a separate 15-minute coaching window. Keep announcements and demonstrations short. If discussion runs long, park questions so the writing time survives.</div>
+    <div class="ask"><span class="lbl">Shared draft target, individual release dates</span>Our goal is a <strong>{{BOOK}} draft by {{DRAFT_MD}}</strong>, with the final review class on {{C5_MD}}. Use that class for revision or help with remaining scenes. A draft is the start of editing, not an upload-ready book. <strong>Each author chooses their own release date</strong>, allowing time for revision, editing, proofreading, formatting, cover work, and platform review. There is no shared upload or release deadline. Help anyone who falls behind make a specific completion plan without rushing quality.</div>
+    <p><strong>Project choice within the course:</strong> writers choose their {{BOOK}}'s premise, audience, tone, seasonal hook, and tropes. They may start a new novella, continue a partial draft, or revise an existing {{BOOK}}. Early finishers use class time for revision. Keep other seasonal projects on a future-project list so this course has one clear focus.</p>
+  </div>
+
+  <!-- PROJECT CHOICE -->
+  <div class="section" id="project">
+    <h2>Project Choice &amp; Scope Worksheet</h2>
+    <p class="helptext">Read these prompts aloud; writers answer in their own document or notebook. These fields are Jessica's demonstration copy, not a shared student submission form. One {{BOOK}} per person; premise, voice, and release date stay with the author.</p>
+    <div class="form-row">
+      <div><label for="projectTitle">Working title / project</label><input type="text" id="projectTitle" data-save placeholder="Example: Snowed In at the Bookshop"></div>
+      <div><label for="projectTrack">My track</label><select id="projectTrack" data-save><option value="">Choose a starting point</option><option>Draft a new {{BOOK}}</option><option>Continue a {{BOOK}} draft</option><option>Revise an existing {{BOOK}}</option></select></div>
+    </div>
+    <label for="projectPromise">Who is it for, and what experience am I promising?</label>
+    <textarea id="projectPromise" data-save rows="2" placeholder="Reader, tone, one seasonal hook, and up to three core tropes. How does the season change a choice?"></textarea>
+    <label for="projectStarting">What exists now, and what will I work on in class?</label>
+    <textarea id="projectStarting" data-save rows="2" placeholder="Current word count or scenes; one passage, scene, outline section, or blurb to work on."></textarea>
+    <label for="projectFinish">My {{BOOK}} draft target: {{DRAFT_MD}}</label>
+    <textarea id="projectFinish" data-save rows="2" placeholder="Intended novella length, words already drafted, and words/scenes still needed by {{DRAFT_MD}}. If the draft is complete, name your revision goal."></textarea>
+    <div class="form-row">
+      <div><label for="projectPace">My realistic weekly capacity</label><textarea id="projectPace" data-save rows="3" placeholder="Class writing time + number and length of outside work blocks; words, scenes, revision tasks, or minutes."></textarea></div>
+      <div><label for="projectCut">If life gets busy, I will narrow this to...</label><textarea id="projectCut" data-save rows="3" placeholder="Reduce subplots or scene count; simplify the novella premise; ask Jessica for a completion plan if the remaining draft does not fit."></textarea></div>
+    </div>
+    <label for="projectRelease">My release date (my choice; leave blank until ready to plan)</label>
+    <input type="date" id="projectRelease" data-save>
+    <label for="projectProduction">Work to allow for between draft and release</label>
+    <textarea id="projectProduction" data-save rows="2" placeholder="Revision, editing, proofreading, formatting, cover, and platform review; realistic time for each before my chosen release date."></textarea>
+    <div class="do"><span class="lbl">Calibrate after the first sprint</span>Subtract words already drafted from the intended novella length, then divide the remaining words by the work blocks available through {{DRAFT_MD}}. Example only: an 18,000-word remainder over 24 work blocks means about 750 words per block. Compare this with actual sprint output and leave room for interruptions. The four classes before the {{DRAFT_MD}} target provide 180 protected work minutes; the {{C5_MD}} final class adds 45 minutes for review, revision, or unfinished scenes. Plan the outside work needed before the draft target too. If the pace does not fit, simplify the novella and work out a realistic completion plan with Jessica. Revision goals can use scenes or specific fixes; word count may go down.</div>
+    <div class="ask"><span class="lbl">Facilitator prompt</span>&ldquo;What could you finish with the time you really have? What will you leave out? What should still sound unmistakably like you?&rdquo; If the drafting pace does not fit, help the writer narrow the novella or plan the remaining work. The release date remains their choice.</div>
+  </div>
+
+  <!-- PREFLIGHT -->
+  <div class="section" id="prechecks">
+    <h2>&#9989; Pre-flight Checklist</h2>
+    <div class="progress"><div class="bar" id="preBar"></div></div>
+    <div class="progress-label" id="preLabel"></div>
+    <div id="preList"></div>
+  </div>
+
+  <!-- RUN OF SHOW -->
+  <div class="section" id="runofshow">
+    <h2>&#127908; Run of Show &mdash; Select a Session</h2>
+    <div class="no-print">
+      <label for="sessionSelect">Teaching agenda</label>
+      <select id="sessionSelect" aria-describedby="sessionHelp"></select>
+      <p class="helptext" id="sessionHelp">All five classes run {{TIME_PM}} (90 minutes), starting {{C1_MD}}. Changing agendas resets the timer; each session keeps its own checkmarks. Print / Save as PDF includes all five agendas.</p>
+    </div>
+    <div id="sessionSummary" aria-live="polite"></div>
+    <p class="helptext no-print">Hit <strong>Start Session</strong> when you go live. The timer highlights the current beat; check off beats as you finish.</p>
+    <div class="timerbox">
+      <div class="elapsed" id="bigClock">00:00</div>
+      <div class="cue" id="timerCue">Timer not running</div>
+      <button class="btn btn-gold" id="startBtn" onclick="toggleTimer()">&#9654; Start Session</button>
+      <button class="btn btn-ghost" onclick="resetTimer()">Reset</button>
+    </div>
+    <div id="beats"></div>
+    <div id="printAgendas" class="print-only"></div>
+    <noscript><p>Enable JavaScript to view the detailed teaching agendas, use the timer, and save notes. The five-week overview and worksheets remain available above and below.</p></noscript>
+  </div>
+
+  <!-- COACHING -->
+  <div class="section" id="coaching">
+    <h2>Voluntary Screen-Sharing Coaching</h2>
+    <p><strong>Offer, do not require:</strong> &ldquo;Would you like to share one relevant window and one question? You can also read a short passage, paste an excerpt you are comfortable sharing in chat, describe the problem, or keep writing while I use my example.&rdquo; Participation, cameras, and word-count sharing are optional.</p>
+    <h3>Before a writer shares</h3>
+    <label class="check"><input type="checkbox" id="shareWindow" data-save><span class="ct"><b>Share only the relevant window</b><span class="sub">Close other tabs; hide notifications, passwords, private messages, client details, and unrelated manuscript material.</span></span></label>
+    <label class="check"><input type="checkbox" id="sharePassage" data-save><span class="ct"><b>Prepare a short passage and one question</b><span class="sub">Use readable zoom; choose material the writer is comfortable letting this group see. Jessica reads the relevant text aloud and describes on-screen edits.</span></span></label>
+    <label class="check"><input type="checkbox" id="shareRecording" data-save><span class="ct"><b>Explain recording before showing student work</b><span class="sub">Ask whether this passage may appear in the replay. If not, pause recording for coaching or use Jessica's example; check the recording before distribution.</span></span></label>
+    <h3>Three five-minute turns in the 15-minute coaching window</h3>
+    <ol>
+      <li><strong>1 minute:</strong> the writer states the intended effect and one obstacle.</li>
+      <li><strong>3 minutes:</strong> Jessica asks one diagnostic question, offers one or two possible moves, and demonstrates a small change with permission.</li>
+      <li><strong>1 minute:</strong> the writer chooses the move to try and names the next action. Keep their voice and choices intact.</li>
+    </ol>
+    <p>Invite volunteers at check-in. Prioritize people who have not had a turn, rotate across the five weeks, and limit each person to one turn per class. If more than three volunteer, keep an optional carry-over queue; do not promise everyone an individual turn each week. Others can keep writing. No volunteers? Use the prepared example. Park complex questions for the next relevant lesson.</p>
+    <label for="coachQueue">Optional coaching queue</label>
+    <textarea id="coachQueue" data-save rows="3" placeholder="Use initials or an alias, one question, preferred format, and last turn date. Avoid private student details or manuscript text."></textarea>
+    <div class="say"><span class="lbl">Useful coaching language</span>&ldquo;What do you want the reader to feel here? Which sentence is already doing that? Would you like to try one small change, then read it back?&rdquo; Ask permission before rewriting; the author decides what to keep.</div>
+    <p class="helptext">No AI account is required. If a writer chooses AI suggestions, use only material they are comfortable sharing with that tool; the author checks accuracy, fit, and voice and can reject any suggestion.</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="section" id="progress">
+    <h2>Weekly Progress &amp; Next-Step Commitments</h2>
+    <p>At the start: &ldquo;What moved, what got in the way, and what will you work on today?&rdquo; At the end: &ldquo;I worked on __. I changed or wrote __. My next small step is __, during __.&rdquo; Writers may keep answers private or share in chat. Minutes worked and revision decisions count.</p>
+    <p class="helptext">Use this as a demonstration or Jessica's brief teaching log. Students keep their own copy. Notes stay in this browser, so keep a separate copy of anything you need; avoid confidential student material.</p>
+    <div id="progressFields"></div>
+    <label for="nextLesson">Jessica's adjustment for the next class</label>
+    <textarea id="nextLesson" data-save rows="2" placeholder="One pattern to teach, one question to revisit, and whether the next goal needs narrowing."></textarea>
+    <h3>When someone is stuck or behind</h3>
+    <ul>
+      <li><strong>Blank-page start (5 minutes):</strong> write &ldquo;My character wants __, but __, so they choose __.&rdquo; Draft only the next exchange; use a placeholder for research.</li>
+      <li><strong>Middle-of-story reset (5 minutes):</strong> list three possible consequences of the last choice; pick one and write its first paragraph.</li>
+      <li><strong>Revision alternative (10 minutes):</strong> read one paragraph aloud, mark where the meaning or emotion blurs, and revise that passage. Keep a copy of the original.</li>
+      <li><strong>Low-energy option:</strong> outline three scene beats, dictate a paragraph in an already available tool, or work for five minutes and reassess. No new software is needed.</li>
+      <li><strong>Missed class:</strong> read the session's outcome, do one 20-minute work block, and bring one question next time. Use a class recording if Jessica has made one available; only the {{C1_MD}} replay is currently promised on signup.</li>
+    </ul>
+    <div class="do"><span class="lbl">Emergency interruption plan</span>If a technical problem leaves only 60 minutes: 5 minutes check-in, 5 minutes teaching, 20 minutes writing, 10 minutes coaching (two volunteers), 15 minutes applying the feedback, 5 minutes commitments. The scheduled class remains 90 minutes; use this only for an unexpected interruption, keeping the outcome small and protecting both work blocks.</div>
+  </div>
+
+  <!-- CHAT PROMPTS -->
+  <div class="section" id="chat">
+    <h2>&#128172; Chat Engagement Prompts</h2>
+    <p class="helptext">Drop one in whenever energy dips. Copy-paste ready.</p>
+    <ul>
+      <li>&ldquo;Are you starting, continuing, or revising your {{BOOK}}? One novella is our focus.&rdquo;</li>
+      <li>&ldquo;What does the {{HOL}} make your character do that they would otherwise avoid?&rdquo;</li>
+      <li>&ldquo;Name one small thing you can finish in this writing block.&rdquo;</li>
+      <li>&ldquo;Would a screen share, a read-aloud, or a general example help? Passing is fine.&rdquo;</li>
+      <li>&ldquo;What changed on the page today? Words, decisions, and cuts all count.&rdquo;</li>
+      <li>&ldquo;What is your next step, and when does it fit in your actual week?&rdquo;</li>
+    </ul>
+  </div>
+
+  <!-- QA -->
+  <div class="section" id="qa">
+    <h2>&#10067; Q&amp;A Cheat Sheet</h2>
+    <div class="qa"><p class="q">&ldquo;Is {{C1_MONTH}} too late to start?&rdquo;</p><p class="a">We are working toward a {{BOOK}} draft by {{DRAFT_MD}}. Start with the material you have, scope the novella to your available time, and check your pace after a sprint. Each author chooses a release date that allows for editing, proofreading, formatting, and the remaining production work.</p></div>
+    <div class="qa"><p class="q">&ldquo;What is the draft target?&rdquo;</p><p class="a">{{DRAFT_MD}}. Our final class is {{C5_WD_MD}}, for review, revision, or help with remaining scenes. Aim for a complete {{BOOK}} draft; early finishers can revise. If you are behind, bring the draft you have and a clear list of remaining scenes so Jessica can help you make a completion plan. Your release date is your own choice.</p></div>
+    <div class="qa"><p class="q">&ldquo;Do I need all three seasonal books?&rdquo;</p><p class="a">No. These five weeks focus on one {{BOOK}}. Keep additional seasonal projects for another plan.</p></div>
+    <div class="qa"><p class="q">&ldquo;Can I just put a wreath on a regular book?&rdquo;</p><p class="a">Look for a real story connection: a {{HOL_ADJ}} deadline, tradition, obligation, or weather event that changes a choice. Try removing the season and ask what would need to change in the plot.</p></div>
+    <div class="qa"><p class="q">&ldquo;Do we all release on the same date?&rdquo;</p><p class="a">No. Each author chooses their own release date after allowing time for revision, editing, proofreading, formatting, cover work, and platform review. The shared course target is a {{BOOK}} draft by {{DRAFT_MD}}; there is no shared upload deadline.</p></div>
+    <div class="qa"><p class="q">&ldquo;What if I cannot share my screen or use the toolkit?&rdquo;</p><p class="a">Use a document or paper for every writing task. You can describe the issue, read aloud, share a short excerpt voluntarily, or work privately while Jessica demonstrates. Follow the published access terms for the premium interactive toolkit.</p></div>
+    <div class="qa"><p class="q">&ldquo;How do I enroll?&rdquo;</p><p class="a">The whole five-class course is {{PRICE}} for non-Premium members and included for Premium members. Non-Premium members use the <a href="{{CHECKOUT_URL}}" target="_blank" rel="noopener">{{PRICE}} one-time Payhip checkout</a>. Premium members do not need to purchase; their joining instructions are coming soon. Direct questions to Jessica; do not treat an email request as enrollment or payment.</p></div>
+    <div class="qa"><p class="q">&ldquo;Who gets the replay?&rdquo;</p><p class="a">Course participants receive the {{C1_MD}} replay, and previously promised {{C1_MD}} replay access will be honored. Premium members also get the interactive toolkit. Additional class recordings have not been promised. An enrollment inquiry does not confirm course access.</p></div>
+  </div>
+
+  <!-- AFTER -->
+  <div class="section" id="after">
+    <h2>&#127873; After Each Session &amp; Replay Delivery</h2>
+    <div class="progress"><div class="bar" id="postBar"></div></div>
+    <div class="progress-label" id="postLabel"></div>
+    <div id="postList"></div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="section" id="links">
+    <h2>&#128279; Instructor Reference Links</h2>
+    <p class="helptext">Open these links for instructor preparation. Share student resources through the approved workshop or Skool access route; the repository README directs the workshop library to Skool. Keep the published premium toolkit access terms.</p>
+    <p><a class="linkbtn navy" href="../zoom-template-desk/index.html" target="_blank" rel="noopener">Zoom Template Desk &mdash; Reuse Your Class Plan</a></p>
+    <p class="helptext">A separate instructor workspace with reusable agendas, writing timers, private notes, student view, and local backups. It does not change this workbook or create Zoom meetings.</p>
+    <h3>Workshop resources</h3>
+    <a class="linkbtn gold" href="student-workbook.html" target="_blank" rel="noopener">Student Workbook &mdash; Type, Save &amp; Print</a>
+    <p class="helptext">Student edition: the same 18 worksheets as the print workbook, with answers saved only in each student's browser. Remind students to download backups; this does not send their work to Jessica.</p>
+    <a class="linkbtn gold" href="prompts.html" target="_blank" rel="noopener">{{COURSE_SHORT}} Prompt Pack &mdash; One Claude Prompt per Worksheet</a>
+    <p class="helptext">Optional companion to the Student Workbook: the house rules, a three-prompt fast lane for Class 1, the {{TROPE_WORKBOOK_NAME}}'s wrapper and trope lists with the five-point Costume Test, and one copy-and-paste prompt for each of the 18 worksheets, following the plan, draft, connect, and edit pipeline. No AI account is required for the course; students who use Claude fill in their details once and every prompt updates.</p>
+    <a class="linkbtn" href="signup.html" target="_blank" rel="noopener">Sign-up Page</a>
+    <a class="linkbtn" href="{{TROPE_WORKBOOK_HREF}}" target="_blank" rel="noopener">{{TROPE_WORKBOOK_NAME}}</a>
+    <a class="linkbtn" href="{{PLANNER_HREF}}" target="_blank" rel="noopener">{{PLANNER_NAME}}</a>
+    <h3>Your dashboards</h3>
+    <a class="linkbtn navy" href="https://mail.google.com/mail/u/0/#search/subject%3A%22%5B{{INQUIRY_TAG_URL}}%5D%22" target="_blank" rel="noopener">Gmail: Workshop Signups</a>
+    <h3>Class tools that pair well</h3>
+    <a class="linkbtn gold" href="https://cph-jessica.github.io/tip-marketing-worksheets/tools/trope-compatibility-checker.html" target="_blank" rel="noopener">Trope Compatibility Checker</a>
+    <a class="linkbtn gold" href="https://cph-jessica.github.io/tip-marketing-worksheets/tools/trope-bible-builder.html" target="_blank" rel="noopener">Trope Bible &amp; Builder</a>
+    <a class="linkbtn gold" href="https://cph-jessica.github.io/tip-marketing-worksheets/trope-marketing/week-1-trope-stack-worksheet.html" target="_blank" rel="noopener">Week 1: Trope Stack Worksheet</a>
+    <a class="linkbtn gold" href="https://cph-jessica.github.io/tip-marketing-worksheets/trope-marketing/week-1-teaching-notes.html" target="_blank" rel="noopener">Week 1: Teaching Notes</a>
+    <a class="linkbtn gold" href="https://cph-jessica.github.io/tip-marketing-worksheets/tools/book-launch-runway.html" target="_blank" rel="noopener">Book Launch Runway</a>
+    <a class="linkbtn gold" href="https://cph-jessica.github.io/tip-marketing-worksheets/tools/blurb-metadata-kit.html" target="_blank" rel="noopener">Blurb &amp; Metadata Kit</a>
+    <p class="helptext" style="margin-top:10px;">The two trope tools used to live on the retired <code>tip-tools</code> site. They now live in this repo &mdash; these are the live links.</p>
+  </div>
+
+  <div class="print-wrap">
+    <button class="btn btn-gold" onclick="window.print()">Print / Save as PDF</button>
+    <div class="savebar">Notes, per-session checkmarks, dates &amp; timer state autosave in this browser. <button type="button" class="reset-link" onclick="clearAll()">Reset everything</button></div>
+  </div>
+
+</div>
+
+<footer>
+  The Invisible Pen &middot; Instructor materials &mdash; not for distribution
+</footer>
+
+<script>
+var PRE = [
+  ["Check the session date, duration, and teaching goal", "Five classes: {{C1_S}}, 15, 22, 29 and {{C5_S}}, all 1-2:30pm Eastern (90 minutes). {{C1_MD}} is class one."],
+  ["Check the joining instructions and published commitments", "Explain the {{BOOK}} focus, {{DRAFT_MD}} draft target, and author-chosen release dates. The whole course is {{PRICE}} for non-Premium members and included for Premium members. The {{PRICE}} one-time Payhip checkout is linked above; Premium joining instructions are coming soon."],
+  ["Open the student resources with the appropriate access", "Check signup, trope workbook, and planner. Keep a plain-document or paper version ready; do not require a paid tool for writing."],
+  ["Click-test the reference links", "Open the pages you will demonstrate. If a tool fails, use your prepared example and handwritten planning steps."],
+  ["Rehearse the workbook-to-planner handoff", "Check the actual import behavior. Treat calculated dates as planning suggestions; never turn a past milestone into a new promise."],
+  ["Check that participants have the joining information", "Check paid enrollment through Payhip; confirm Premium access using the member joining instructions when available. An email inquiry is not enrollment or payment. Honor prior {{C1_MD}} replay commitments."],
+  ["Prepare one short example and one revision alternative", "Use your own or a clearly fictional passage. Open a blank writing document and a timer; no student must use AI."],
+  ["Prepare recording and student-work permissions", "Record the {{C1_S}} teaching for everyone's replay. Explain whether this class is recorded before student sharing; pause or use your own example if consent is absent."],
+  ["Prepare readable screen sharing and the coaching queue", "Share one window, hide notifications and private details, use readable zoom, and invite up to three volunteers. Have a read-aloud/chat alternative."],
+  ["Protect writing time and the break", "Water, notes, do-not-disturb on. Park long discussions so both quiet work blocks happen."]
+];
+
+var POST = [
+  ["Stop and review any recording before sharing", "For {{C1_S}}, prepare the replay for course participants and honor previously promised replay access. Check student-work permissions; exclude any material shown without permission."],
+  ["Deliver the promised replay and approved resource links", "{{C1_MD}} replay: course participants and anyone already promised access. Interactive toolkit: premium members, as published. Confirm the delivery route and access; do not promise next-day delivery unless ready."],
+  ["Prepare the recap and one manageable next step", "Name the next class date, the chosen work block, and the question to bring. Use minutes or revision tasks as alternatives to word counts."],
+  ["Update the Workshop Hub/replay location if applicable", "Verify the actual link and recipient access. Additional class recordings depend on Jessica's confirmed plan; do not assume an automatic page update."],
+  ["Check the carry-over coaching queue", "Prioritize unserved volunteers next time. Note the topic briefly without storing private manuscript material."],
+  ["Offer the daily progress thread", "Invite words, revised scenes, minutes, or one decision. Sharing is optional; celebrate workable adjustments as well as finished pages."],
+  ["Record one teaching adjustment", "What moved on the page? What needs a shorter explanation, different example, or smaller next milestone?"]
+];
+
+function classBeats(spec) {
+  return [
+    { at:0, dur:10, title:"Check in & choose today's small goal", say:spec.open,
+      doo:(spec.orientation || "Ask for a brief progress check; private notes count. ") + "Invite volunteers for the later coaching queue. Each writer opens the exact passage or blank page they will work on.", ask:spec.check },
+    { at:10, dur:10, title:spec.lesson, say:spec.teach, doo:spec.demo, ask:spec.question },
+    { at:20, dur:25, title:"Protected writing / revision block 1", say:"Choose one small outcome. We are working quietly for 25 minutes; rough words and thoughtful revisions both count.",
+      doo:spec.work1+" Keep instruction and screen coaching out of this block. Give a two-minute warning; allow a stretch or low-energy alternative as needed.", ask:"Write your target privately before starting. What will you put on the page?" },
+    { at:45, dur:5, title:"Break", say:"Save your work, look away from the screen, and take five minutes.",
+      doo:"Pause teaching and sharing. Put the return time in chat. Leave the coaching queue ready for your return.", ask:"No response needed; take your break." },
+    { at:50, dur:15, title:"Optional screen-sharing coaching with Jessica", say:"Who would like help with one specific question? Sharing is voluntary. You can read aloud, describe it, or keep writing.",
+      doo:"Use up to three five-minute turns: 1 minute for the writer's goal, 3 for coaching, 1 for their chosen next step. Check sharing/recording permission. Prioritize unserved volunteers. "+spec.coach,
+      ask:spec.coachQuestion },
+    { at:65, dur:20, title:"Protected writing / revision block 2", say:"Try the move you chose, or keep working on your own passage. Make one useful change before we close.",
+      doo:spec.work2+" Keep the room quiet; other questions go in the parking lot. Writers save a copy before a substantial rewrite.", ask:"Which change serves your story and still sounds like you?" },
+    { at:85, dur:5, title:"Save, record progress & commit", say:"Notice what changed today. Pick one next step that fits your actual week.",
+      doo:"Ask writers to save their work and record words, minutes, scenes, or a revision decision. Confirm the deliverable and between-class work below. Invite private or chat commitments; do not require a public word count.", ask:"I worked on __. My next small step is __, during __. What help would make that possible?" }
+  ];
+}
+
+var SESSIONS = [
+  {
+    id:"week1", date:"{{YEAR}}-10-08", label:"Week 1 - {{C1_SHORT}}, 1:00-2:30pm Eastern", duration:90,
+    goal:"Choose a {{BOOK}} and a realistic plan for the {{DRAFT_MD}} draft target, then begin actual drafting or revision.",
+    deliverable:"Completed {{BOOK}} brief, personal drafting plan through {{DRAFT_MD}}, and a new or revised scene segment. The sprint supplies evidence for the goal; there is no class word quota.",
+    between:"By {{C2_S}} (one week): try two manageable 20-minute work blocks or a smaller agreed alternative. Note actual output; bring one passage or question.",
+    beats:classBeats({
+      open:"Welcome to the first of our five classes. We are working toward a {{BOOK}} draft by {{DRAFT_MD}}, and each author chooses their own release date. Today we choose what you are doing and start.",
+      orientation:"Orient the room in three minutes: class dates {{C1_S}}, 15, 22, 29 and {{C5_S}}, all 1-2:30pm Eastern; {{DRAFT_S}} draft target; individual release dates; 45 protected writing minutes per class; voluntary screen sharing and recording permission. Briefly explain enrollment/replay terms in the course-access box without using writing time for administration. Use the remaining check-in time for quick starting-point notes. ",
+      check:"Briefly, in chat or your own notes: what exists already, and what would count as a useful change today?",
+      lesson:"{{SEASON_NOUN}} hook, project choice & a workable scope",
+      teach:"The {{SEASON_NOUN}} setting should change a choice, problem, or deadline. Choose a premise and scope that fit your life, then plan the words or scenes still needed through {{DRAFT_MD}}.",
+      demo:"Use three minutes for one example: snow closes a bookshop while two rivals must finish a {{EXAMPLE_PRESSURE}}. Name the seasonal hook and core tropes; ask what changes if {{SEASON_NOUN}} disappears. Then give writers seven minutes with the project worksheet to choose their novella, audience, scope, and first writing task. Use a plain document or paper; demonstrate optional tools only if needed, without taking writing time.",
+      question:"What does {{SEASON_NOUN}} make your character do, and what can you finish with the time you really have?",
+      work1:"Draft the opening interaction or revise one existing passage for a clearer character want. Start writing promptly; if stuck, use the five-minute want/obstacle/choice exercise, then draft the next exchange.",
+      coach:"Help narrow an oversized plan or locate a workable starting point. Use Jessica's prepared example if nobody volunteers.",
+      coachQuestion:"Show or describe the one place you want help starting. What are you trying to make happen?",
+      work2:"Continue the scene or apply one chosen revision. After the block, use actual words, minutes, or completed revision work to set a modest personal goal."
+    })
+  },
+  {
+    id:"week2", date:"{{YEAR}}-10-15", label:"Week 2 - {{C2_SHORT}}, 1:00-2:30pm Eastern", duration:90,
+    goal:"Build a scene in which the season changes the pressure, choice, or consequence.",
+    deliverable:"One drafted or revised scene, or a substantial scene segment, with a clear want, obstacle, and turn; a revised personal pace estimate.",
+    between:"By {{C3_S}}: repeat the work blocks that proved feasible. Draft the next connected scene or repair one chosen issue; bring the transition or question that feels weakest.",
+    beats:classBeats({
+      open:"What did the first week teach you about your time? We can adjust the plan using what actually happened.",
+      check:"What moved on the page, and what is the next useful scene?",
+      lesson:"Make the seasonal pressure do story work",
+      teach:"A scene changes something. Give the character a want, put something in the way, and let their choice create the next problem.",
+      demo:"Show a short before/after in Jessica's example: decorating becomes a difficult conversation because the gift-drive deadline forces the rivals to stay. Name the want, obstacle, and turn. Allow two minutes for writers to choose their own scene turn.",
+      question:"If the {{HOL}} disappeared, what choice or obstacle would change?",
+      work1:"Draft the next scene toward one meaningful turn. Revision track: strengthen the motivation or seasonal pressure in an existing scene; avoid adding decorations without story purpose.",
+      coach:"Diagnose one unclear choice or flat scene turn. Ask what the writer intends before suggesting a change.",
+      coachQuestion:"Where does the scene change, and what does your character choose?",
+      work2:"Apply one useful insight or continue drafting. Read the final paragraph and note what it makes the reader expect next."
+    })
+  },
+  {
+    id:"week3", date:"{{YEAR}}-10-22", label:"Week 3 - {{C3_SHORT}}, 1:00-2:30pm Eastern", duration:90,
+    goal:"Repair a story connection or revision bottleneck and check whether the remaining scope still fits.",
+    deliverable:"A new or revised connection between scenes, progress on the chosen passage, and a short remaining-work list ordered by importance.",
+    between:"By {{C4_S}}: address the highest-priority gap using the agreed work blocks. Simplify the novella if needed; bring the ending plan or one scene that needs review.",
+    beats:classBeats({
+      open:"This is a midpoint check, not a verdict. We will use the time left for the work that matters most.",
+      check:"What is now clearer, and which obstacle is costing you the most time?",
+      lesson:"Connect choices to consequences",
+      teach:"When the middle stalls, look at the last choice. What consequence makes the next scene necessary?",
+      demo:"Map three beats from the example: because this happened, the character chooses this, so the next problem follows. Give writers a few minutes to name a missing link and reduce their remaining-work list to three priorities.",
+      question:"Are these scenes connected by a consequence, or do they only happen one after another?",
+      work1:"Write the missing consequence or transition. Revision track: fix one repeated scene purpose, motivation gap, or continuity problem instead of polishing every sentence.",
+      coach:"Offer one diagnostic question about the missing link. If scope is the obstacle, help narrow the novella and plan the work remaining through {{DRAFT_S}} without automatically doubling homework.",
+      coachQuestion:"What is the reader missing between these two moments?",
+      work2:"Apply the chosen fix or draft the next connected beat. Mark unresolved questions briefly and keep moving; finish with a realistic remaining-work list."
+    })
+  },
+  {
+    id:"week4", date:"{{YEAR}}-10-29", label:"Week 4 - {{C4_SHORT}}, 1:00-2:30pm Eastern", duration:90,
+    goal:"Move toward a complete {{BOOK}} draft by {{DRAFT_MD}}; early finishers complete a focused revision pass.",
+    deliverable:"An ending or priority scene moved forward, a short revision checklist, and a clear plan to finish the draft by {{DRAFT_S}}. Early finishers can prepare a full-draft review.",
+    between:"By {{DRAFT_S}}: aim to complete the {{BOOK}} draft, read a selected passage aloud, and list the next editing/production tasks. Bring your draft, or any unfinished scenes and a specific completion question, to the {{C5_MD}} review.",
+    beats:classBeats({
+      open:"There is one more class after today. Choose the scenes needed to complete your {{BOOK}} draft. If your draft is already complete, choose one revision priority.",
+      check:"What can you realistically finish by the {{DRAFT_MD}} draft target and bring to our {{C5_MD}} review?",
+      lesson:"Pay off the promise & choose a revision priority",
+      teach:"An ending answers the story's central promise. A revision pass works best when you know which problem you are solving.",
+      demo:"Connect the example's final choice to its opening want. Show a three-item checklist: character motivation, cause-and-effect, and emotional/seasonal payoff. Distinguish structural revision from sentence polish.",
+      question:"What must the reader understand or feel by the end of this piece?",
+      work1:"Draft the ending or a scene needed to reach it. Revision track: work on the highest-priority structural or emotional issue in a chosen passage.",
+      coach:"Review one payoff, unclear motivation, or revision priority. Remind early finishers that drafting, editing, and release readiness are separate milestones.",
+      coachQuestion:"What promise does this passage pay off, and what is still missing?",
+      work2:"Continue the ending or apply the chosen revision. Leave a short checklist for the remaining work instead of trying to solve every issue today."
+    })
+  },
+  {
+    id:"week5", date:"{{YEAR}}-11-05", label:"Week 5 - {{C5_SHORT}}, 1:00-2:30pm Eastern", duration:90,
+    goal:"Review the {{BOOK}} draft after the {{DRAFT_MD}} target, use the {{C5_MD}} final writing blocks to finish or revise a passage, and plan editing and an individual release date.",
+    deliverable:"Following the {{DRAFT_MD}} draft target, leave the {{C5_MD}} class with a stronger passage and a dated editing and release plan. Writers with remaining scenes leave with a specific completion plan and an achievable next work block.",
+    between:"After the course: each author chooses their own release date. Plan remaining revision, editing, proofreading, cover, formatting, and platform review first. There is no shared upload or release deadline; leave enough time for the work your novella needs.",
+    beats:classBeats({
+      open:"Look at what you brought on {{C1_MD}} and what exists now. Today we improve the most useful part and decide what comes next.",
+      check:"Is your novella draft complete, and which final scene or revision would help most today?",
+      lesson:"Read for clarity, then check readiness",
+      teach:"Readiness is a list of work completed and work still needed. A date alone cannot tell you whether a book is ready.",
+      demo:"Read a short example aloud, identify one unclear moment, and revise it. Then model a next-step list with a task, date, and definition of done; include production tasks only where appropriate to the writer's stage.",
+      question:"What needs your attention first: finishing, revising, or preparing an already-ready manuscript?",
+      work1:"Revise a chosen passage for clarity, motivation, or voice; writers still drafting work on scenes needed to finish the novella. Work on the actual manuscript, not just the plan.",
+      coach:"Help with one passage or readiness question. Check the writer's intended effect and remaining tasks; help the author choose their own release date with time for editing and production; do not guarantee a sales outcome.",
+      coachQuestion:"What one change would help this piece, and what evidence tells you the next step is ready?",
+      work2:"Apply the chosen change and save the revised work. Use this block for the manuscript; name the next task, realistic date, and definition of done during the five-minute closing commitment."
+    })
+  }
+];
+
+var state = { schemaVersion:4, session:"week1", sDate:"{{YEAR}}-10-08", sTime:"13:00", sWhere:"", sessions:{}, notes:{}, startedAt:null };
+var KEY = "tip-{{SLUG}}-instructor";
+var tick = null;
+var BEATS = [];
+
+function currentSession() { return SESSIONS.find(function(s){ return s.id === state.session; }) || SESSIONS[0]; }
+function checks() {
+  if (!state.sessions[state.session]) state.sessions[state.session] = { pre:[], post:[], beatsDone:[] };
+  return state.sessions[state.session];
+}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+function saveAll() {
+  ['sDate','sTime','sWhere'].forEach(function(id){ state[id] = document.getElementById(id).value; });
+  document.querySelectorAll('[data-save]').forEach(function(el){ state.notes[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+  persist();
+}
+function loadAll() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    var saved = raw ? JSON.parse(raw) : null;
+    if (saved && (saved.schemaVersion === 3 || saved.schemaVersion === 4)) state = Object.assign(state, saved);
+    else if (saved && saved.schemaVersion === 2) {
+      state = Object.assign(state, saved);
+      // Keep a recoverable snapshot of the former six-session schedule and all notes.
+      state.previousSixSessionSchedule = JSON.parse(JSON.stringify(saved));
+      state.schemaVersion = 3;
+      state.sessions = Object.assign({}, saved.sessions || {});
+      delete state.sessions.intro;
+      // Class 1 combines earlier teaching: its obsolete completion flags must not carry over.
+      state.sessions.week1 = { pre:[], post:[], beatsDone:[] };
+      if (state.session === 'intro' || state.session === 'week1') state.session = 'week1';
+      state.sDate = currentSession().date;
+      state.startedAt = null;
+    } else if (saved) {
+      // Keep old notes/checkmarks for recovery; old beat indices do not map to the new agendas.
+      state.legacyWorkshop = saved;
+      ['sDate','sTime','sWhere'].forEach(function(id){ if (saved[id]) state[id] = saved[id]; });
+    }
+  } catch(e) {}
+  // Move only the old scheduled date; preserve custom dates, notes, checkmarks, and timer.
+  if (state.schemaVersion < 4) {
+    var previousDates = { week2:"{{YEAR}}-10-14", week3:"{{YEAR}}-10-21", week4:"{{YEAR}}-10-28", week5:"{{YEAR}}-11-04" };
+    if (state.sDate === previousDates[state.session]) state.sDate = currentSession().date;
+    state.schemaVersion = 4;
+  }
+  state.sessions = state.sessions || {};
+  state.notes = state.notes || {};
+  state.session = currentSession().id;
+  persist();
+  ['sDate','sTime','sWhere'].forEach(function(id){ document.getElementById(id).value = state[id] || ''; });
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    if (el.type === 'checkbox') el.checked = !!state.notes[el.id];
+    else el.value = state.notes[el.id] || '';
+  });
+}
+function clearAll() {
+  if (!confirm("Reset all saved notes, checkboxes, session info, and the timer in this browser?")) return;
+  try { localStorage.removeItem(KEY); } catch(e) {}
+  location.reload();
+}
+
+function renderChecklist(items, doneArr, listId, barId, labelId) {
+  var wrap = document.getElementById(listId);
+  wrap.innerHTML = '';
+  items.forEach(function(it,i){
+    var label = document.createElement('label');
+    var done = doneArr.indexOf(i) >= 0;
+    label.className = 'check' + (done ? ' done' : '');
+    label.innerHTML = '<input type="checkbox"' + (done ? ' checked' : '') + '><span class="ct"><b>' + it[0] + '</b><span class="sub">' + it[1] + '</span></span>';
+    label.querySelector('input').addEventListener('change',function(event){
+      var idx = doneArr.indexOf(i);
+      if (event.target.checked && idx < 0) doneArr.push(i);
+      if (!event.target.checked && idx >= 0) doneArr.splice(idx,1);
+      label.classList.toggle('done',event.target.checked);
+      saveAll();
+      updateProgress();
+    });
+    wrap.appendChild(label);
+  });
+  function updateProgress() {
+    document.getElementById(barId).style.width = Math.round(100*doneArr.length/items.length) + '%';
+    document.getElementById(labelId).textContent = doneArr.length + ' of ' + items.length + ' done';
+  }
+  updateProgress();
+}
+function summaryMarkup(session) {
+  return '<h3>' + session.label + '</h3><p class="helptext">' + '90 minutes: 1:00-2:30pm Eastern.' + '</p><p><strong>Goal:</strong> ' + session.goal + '</p><p><strong>Leave with:</strong> ' + session.deliverable + '</p><p><strong>Next work:</strong> ' + session.between + '</p>';
+}
+function beatMarkup(b,i,interactive) {
+  var done = interactive && checks().beatsDone.indexOf(i) >= 0;
+  return '<div class="beat' + (done ? ' donebeat' : '') + '"' + (interactive ? ' data-beat="' + i + '"' : '') + '>' +
+    '<div class="beathead"><span class="time">' + fmtClock(b.at) + ' &middot; ' + b.dur + ' min</span><h3>' + b.title + '</h3>' +
+    (interactive ? '<label class="donechk"><input type="checkbox" data-i="' + i + '"' + (done ? ' checked' : '') + '> done</label>' : '') + '</div>' +
+    '<div class="say"><span class="lbl">Say</span><span class="quote">&ldquo;' + b.say + '&rdquo;</span></div>' +
+    '<div class="do"><span class="lbl">Do</span>' + b.doo + '</div>' +
+    '<div class="ask"><span class="lbl">Ask the room</span>' + b.ask + '</div></div>';
+}
+function renderBeats() {
+  var wrap = document.getElementById('beats');
+  wrap.innerHTML = BEATS.map(function(b,i){ return beatMarkup(b,i,true); }).join('');
+  wrap.querySelectorAll('.donechk input').forEach(function(cb){
+    cb.addEventListener('change',function(){
+      var done = checks().beatsDone, i = +cb.dataset.i, idx = done.indexOf(i);
+      if (cb.checked && idx < 0) done.push(i);
+      if (!cb.checked && idx >= 0) done.splice(idx,1);
+      saveAll();
+      highlightBeats(currentElapsedMin());
+    });
+  });
+  highlightBeats(currentElapsedMin());
+}
+function highlightBeats(elapsed) {
+  document.querySelectorAll('#beats .beat').forEach(function(el,i){
+    var b = BEATS[i], done = checks().beatsDone.indexOf(i) >= 0;
+    el.classList.toggle('donebeat',done);
+    el.classList.toggle('now',elapsed !== null && !done && elapsed >= b.at && elapsed < b.at+b.dur);
+  });
+}
+function renderSession() {
+  var session = currentSession();
+  BEATS = session.beats;
+  document.getElementById('sessionSelect').value = session.id;
+  document.getElementById('sessionSummary').innerHTML = summaryMarkup(session);
+  var saved = checks();
+  renderChecklist(PRE,saved.pre,'preList','preBar','preLabel');
+  renderChecklist(POST,saved.post,'postList','postBar','postLabel');
+  renderBeats();
+  updateClock();
+}
+function currentElapsedMin() { return state.startedAt === null ? null : Math.max(0,(Date.now()-state.startedAt)/60000); }
+function fmtClock(min) {
+  var total = Math.max(0,Math.floor(min*60));
+  return String(Math.floor(total/60)).padStart(2,'0') + ':' + String(total%60).padStart(2,'0');
+}
+function updateClock() {
+  var elapsed = currentElapsedMin();
+  var nav = document.getElementById('navClock');
+  document.getElementById('bigClock').textContent = elapsed === null ? '00:00' : fmtClock(elapsed);
+  nav.style.display = elapsed === null ? 'none' : 'inline';
+  nav.textContent = elapsed === null ? '00:00' : fmtClock(elapsed);
+  document.getElementById('startBtn').textContent = elapsed === null ? '\u25b6 Start Session' : '\u25a0 Stop';
+  var cue = 'Timer not running';
+  if (elapsed !== null) {
+    var current = BEATS.find(function(b){ return elapsed >= b.at && elapsed < b.at+b.dur; });
+    var next = BEATS.find(function(b){ return b.at > elapsed; });
+    cue = current ? 'Now: ' + current.title : '90 minutes complete - save work and close with next steps.';
+    if (current && next) cue += ' | Next: ' + next.title + ' at ' + fmtClock(next.at);
+  }
+  document.getElementById('timerCue').textContent = cue;
+  highlightBeats(elapsed);
+}
+function stopTimer() { state.startedAt = null; clearInterval(tick); tick = null; }
+function toggleTimer() {
+  if (state.startedAt !== null) {
+    if (!confirm('Stop the session timer?')) return;
+    stopTimer();
+  } else {
+    state.startedAt = Date.now();
+    tick = setInterval(updateClock,1000);
+  }
+  saveAll();
+  updateClock();
+}
+function resetTimer() {
+  if (!confirm('Reset the timer to 00:00?')) return;
+  stopTimer();
+  saveAll();
+  updateClock();
+}
+
+document.getElementById('sessionSelect').innerHTML = SESSIONS.map(function(s){ return '<option value="' + s.id + '">' + s.label + '</option>'; }).join('');
+document.getElementById('progressFields').innerHTML = SESSIONS.map(function(s,i){
+  return '<label for="progress' + (i+1) + '">' + s.label + '</label><textarea id="progress' + (i+1) + '" data-save rows="2" placeholder="Starting goal; actual progress; obstacle or adjustment; next task + when."></textarea>';
+}).join('');
+document.getElementById('printAgendas').innerHTML = SESSIONS.map(function(s){
+  return '<div class="print-agenda">' + summaryMarkup(s) + s.beats.map(function(b,i){ return beatMarkup(b,i,false); }).join('') + '</div>';
+}).join('');
+
+loadAll();
+renderSession();
+if (state.startedAt !== null) tick = setInterval(updateClock,1000);
+['sDate','sTime','sWhere'].forEach(function(id){ document.getElementById(id).addEventListener('change',saveAll); });
+document.querySelectorAll('[data-save]').forEach(function(el){ el.addEventListener('input',saveAll); el.addEventListener('change',saveAll); });
+document.getElementById('sessionSelect').addEventListener('change',function(event){
+  saveAll();
+  stopTimer();
+  state.session = event.target.value;
+  document.getElementById('sDate').value = currentSession().date;
+  document.getElementById('sTime').value = '13:00';
+  saveAll();
+  renderSession();
+});
+
+// Expand notes in print so longer saved entries are not clipped by textarea scrolling.
+var printHeights = [];
+window.addEventListener('beforeprint',function(){
+  printHeights = Array.from(document.querySelectorAll('textarea')).map(function(el){
+    var original = el.style.height;
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 4 + 'px';
+    return [el,original];
+  });
+});
+window.addEventListener('afterprint',function(){ printHeights.forEach(function(item){ item[0].style.height = item[1]; }); });
+</script>
+</body>
+</html>

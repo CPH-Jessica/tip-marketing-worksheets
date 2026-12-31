@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seasonal Marketing Planner — Seasonal Novella Write-Along | The Invisible Pen</title>
+<style>
+  :root {
+    /* The Invisible Pen brand — teal & gold, matched to the community banner */
+    --coral: #C9973B;        /* rich gold — accents & selections */
+    --coral-light: #EBD3A0;  /* soft gold */
+    --coral-dark: #A87A28;   /* deep gold — emphasis text */
+    --navy: #0E3E47;         /* deep teal — headers & headings */
+    --cream: #FBF8F1;        /* warm ivory background */
+    --gold: #D4A853;
+    --gold-light: #ecdcae;
+    --sage: #4E8578;         /* muted teal-green — small labels */
+    --text: #2D2D2D;
+    --gray: #666;
+    --light-gray: #ece7df;
+    --border: #D4CFC7;
+    --spooky: #6b3fa0;
+    --pumpkin: #C46A2B;
+    --pine: #2F5D3A;
+    --alarm: #B23A3A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+  .container { max-width: 940px; margin: 0 auto; padding: 20px; }
+  header { background: var(--navy); color: white; padding: 34px 20px; text-align: center; border-bottom: 4px solid var(--coral); }
+  header .brand { color: var(--gold); font-size: 0.8em; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px; }
+  header h1 { font-size: 1.9em; letter-spacing: 0.5px; }
+  header .subtitle { color: var(--coral-light); font-size: 1em; margin-top: 8px; font-style: italic; }
+  header .weektag { display:inline-block; margin-top:14px; background: var(--gold); color:var(--navy); font-weight:bold; font-size:0.72em; letter-spacing:2px; text-transform:uppercase; padding:5px 14px; border-radius:20px; }
+
+  .intro-box { background: white; border-left: 4px solid var(--coral); padding: 20px 22px; margin: 24px 0; border-radius: 0 8px 8px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .intro-box p { margin-bottom: 8px; }
+  .intro-box p:last-child { margin-bottom: 0; }
+
+  .section { background: white; border-radius: 8px; padding: 26px 28px; margin: 22px 0; border: 1px solid var(--light-gray); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .section > h2 { color: var(--navy); font-size: 1.4em; margin-bottom: 6px; border-bottom: 2px solid var(--coral); padding-bottom: 8px; }
+  .section .step { color: var(--sage); font-size:0.75em; font-weight:bold; letter-spacing:1.5px; text-transform:uppercase; }
+  .helptext { color: var(--gray); font-size: 0.94em; margin: 8px 0 14px; }
+
+  label { display: block; font-weight: bold; margin: 12px 0 5px; font-size: 0.95em; }
+  label .opt { font-weight:normal; color:var(--gray); font-size:0.88em; }
+  input[type="text"], input[type="date"], select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 5px; font-size: 1em; font-family: inherit; background: var(--cream); color: var(--text); }
+  input:focus, select:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 2px rgba(201,151,59,0.25); }
+  .form-row { display: flex; gap: 18px; flex-wrap: wrap; }
+  .form-row > div { flex: 1; min-width: 200px; }
+
+  .btn { background: var(--navy); color: white; border: 2px solid var(--gold); padding: 12px 26px; border-radius: 6px; font-size: 1em; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+  .btn:hover { background: #16545F; }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: #c1962f; }
+  .btn-sm { padding: 8px 16px; font-size: 0.88em; }
+  .center { text-align:center; }
+  .btnrow { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:10px; }
+
+  /* Import banner */
+  .importbar { background:#eef4ef; border:1px solid var(--sage); border-left:4px solid var(--sage); border-radius:0 8px 8px 0; padding:14px 18px; margin:16px 0; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .importbar .it { flex:1; min-width:240px; font-size:0.94em; }
+  .importbar b { color:var(--navy); }
+
+  /* Release count picker */
+  .count-pick { display:flex; gap:12px; flex-wrap:wrap; }
+  .count-opt { flex:1; min-width:180px; border:2px solid var(--light-gray); border-radius:10px; padding:16px; text-align:center; cursor:pointer; transition:all 0.15s; background:white; }
+  .count-opt:hover { border-color: var(--coral-light); }
+  .count-opt.selected { border-color: var(--coral); background: rgba(201,151,59,0.1); }
+  .count-opt .n { font-size:1.7em; color:var(--navy); font-weight:bold; }
+  .count-opt .d { font-size:0.85em; color:var(--gray); }
+
+  /* Book cards */
+  .book-card { border:1px solid var(--border); border-radius:10px; margin:18px 0; overflow:hidden; }
+  .book-card .bc-head { color:white; padding:12px 18px; font-weight:bold; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
+  .book-card .bc-head .wavelabel { font-size:0.8em; opacity:0.9; font-weight:normal; }
+  .book-card.spooky .bc-head { background: linear-gradient(160deg, #3d2a4a, var(--spooky) 160%); }
+  .book-card.autumn .bc-head { background: linear-gradient(160deg, #7a4a1f, var(--pumpkin)); }
+  .book-card.valentines .bc-head { background: linear-gradient(160deg, #5a1f33, #b03a5b); }
+  .book-card.spring .bc-head { background: linear-gradient(160deg, #2f5a3a, #6aa84f); }
+  .book-card.summer .bc-head { background: linear-gradient(160deg, #1f4e5f, #2a9d8f); }
+  .book-card.christmas .bc-head { background: linear-gradient(160deg, #1f3d2a, var(--pine)); }
+  .book-card.none .bc-head { background: var(--navy); }
+  .book-card .bc-body { padding: 16px 18px; }
+
+  .warn { border-radius:8px; padding:11px 15px; margin:10px 0; font-size:0.92em; }
+  .warn.bad { background:#fce3dc; border-left:4px solid var(--alarm); color:#8a3524; }
+  .warn.note { background:#f4ecd6; border-left:4px solid var(--gold); color:#6b5420; }
+  .warn.good { background:#eef4ef; border-left:4px solid var(--sage); color:#3d6244; }
+
+  /* Pace meter */
+  .pace { background:var(--cream); border:1px solid var(--border); border-radius:9px; padding:14px 16px; margin:12px 0; }
+  .pace .ph { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .pace .ph .big { font-size:1.45em; font-weight:bold; color:var(--navy); }
+  .pace .ph .lbl { font-size:0.78em; text-transform:uppercase; letter-spacing:1.5px; color:var(--sage); font-weight:bold; }
+  .pace .track { height:12px; background:white; border:1px solid var(--border); border-radius:7px; overflow:hidden; }
+  .pace .fill { height:100%; transition:width 0.3s; }
+  .pace .fill.ok { background:linear-gradient(90deg, var(--sage), #7fb08f); }
+  .pace .fill.push { background:linear-gradient(90deg, var(--gold), var(--coral)); }
+  .pace .fill.hard { background:linear-gradient(90deg, var(--coral), var(--alarm)); }
+  .pace .verdict { font-size:0.92em; margin-top:8px; }
+
+  /* Timeline */
+  .timeline { margin:12px 0 4px; }
+  .ms { display:flex; gap:12px; padding:8px 10px; border-radius:7px; align-items:flex-start; }
+  .ms:nth-child(even) { background: var(--cream); }
+  .ms .msdate { min-width:105px; font-weight:bold; color:var(--navy); font-size:0.92em; white-space:nowrap; }
+  .ms .mslabel { flex:1; font-size:0.95em; }
+  .ms .mslabel .sub { display:block; color:var(--gray); font-size:0.87em; }
+  .ms.launch { background: var(--navy); color:white; border-radius:8px; }
+  .ms.launch .msdate { color: var(--gold); }
+  .ms.launch .mslabel .sub { color:#cfd6e2; }
+  .ms.past .msdate, .ms.past .mslabel { opacity:0.55; text-decoration:line-through; }
+
+  /* Channels */
+  .chan-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap:9px; }
+  .chan { display:flex; align-items:flex-start; gap:9px; padding:10px 13px; border:2px solid var(--light-gray); border-radius:7px; cursor:pointer; background:white; transition:all 0.15s; }
+  .chan:hover { border-color: var(--coral-light); }
+  .chan.selected { border-color: var(--sage); background:#eef4ef; }
+  .chan input { display:none; }
+  .chan .cname { font-size:0.92em; }
+  .chan .cname b { display:block; color:var(--navy); }
+  .chan .cname .adds { display:block; color:var(--sage); font-size:0.82em; margin-top:3px; font-style:italic; }
+
+  /* This week */
+  .weekbox { background:var(--navy); color:#f4f1ea; border-radius:10px; padding:18px 22px; margin:14px 0; }
+  .weekbox h3 { color:var(--gold); margin:0 0 4px; font-size:1.15em; }
+  .weekbox .range { font-size:0.85em; color:#cfd6e2; margin-bottom:10px; }
+  .weekbox ul { margin:6px 0 0 20px; }
+  .weekbox li { margin-bottom:7px; font-size:0.95em; }
+  .weekbox li b { color:var(--gold-light); }
+  .weekbox .none { color:#cfd6e2; font-style:italic; }
+
+  /* Master calendar */
+  .mcal h3 { color: var(--coral-dark); font-size:1.1em; margin:18px 0 6px; border-bottom:1px dashed var(--border); padding-bottom:4px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:0.92em; }
+  th, td { text-align:left; padding:8px 11px; border-bottom:1px solid var(--light-gray); vertical-align:top; }
+  th { background:var(--navy); color:white; font-size:0.85em; letter-spacing:0.5px; }
+  tr:nth-child(even) td { background:var(--cream); }
+  .empty { color:var(--gray); font-style:italic; }
+  .pill { display:inline-block; font-size:0.72em; font-weight:bold; padding:2px 9px; border-radius:10px; color:white; white-space:nowrap; }
+  .pill.spooky { background:var(--spooky); }
+  .pill.autumn { background:var(--pumpkin); }
+  .pill.valentines { background:#b03a5b; }
+  .pill.spring { background:#4f8a3f; }
+  .pill.summer { background:#2a9d8f; }
+  .pill.christmas { background:var(--pine); }
+  .pill.none { background:var(--navy); }
+  tr.chanrow td { font-size:0.9em; }
+  tr.chanrow .task { color:var(--sage); }
+  tr.pastrow td { opacity:0.5; }
+
+  .savebar { text-align:center; font-size:0.8em; color:var(--gray); margin-top:10px; }
+  .savebar a { color:var(--coral); cursor:pointer; }
+
+  footer { text-align: center; padding: 24px; color: var(--gray); font-size: 0.85em; border-top: 2px solid var(--gold-light); margin-top: 30px; }
+  footer a { color: var(--coral); }
+  .print-wrap { text-align:center; margin: 26px 0; }
+  .toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:var(--navy); color:white; padding:11px 22px; border-radius:24px; font-size:0.9em; box-shadow:0 4px 16px rgba(0,0,0,0.25); opacity:0; pointer-events:none; transition:opacity 0.25s; z-index:50; }
+  .toast.show { opacity:1; }
+
+  @media print {
+    body { background:white; font-size:10.5pt; }
+    .btn, .print-wrap, .savebar, .no-print, .count-pick, .importbar, .toast, .btnrow { display:none !important; }
+    .section { box-shadow:none; border:1px solid #ccc; page-break-inside: avoid; }
+    header { background:white; color:var(--navy); border-bottom:3px solid var(--coral); }
+    header .brand, header .subtitle, header .weektag { color:var(--navy); background:none; }
+    .book-card .bc-head { color:var(--navy); background:white !important; border-bottom:2px solid var(--border); }
+    .ms.launch { background:white; color:var(--navy); border:2px solid var(--navy); }
+    .weekbox { background:white; color:var(--navy); border:2px solid var(--navy); }
+    .weekbox h3, .weekbox li b { color:var(--coral-dark); }
+    .weekbox .range { color:var(--gray); }
+    .chan:not(.selected) { display:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">The Invisible Pen</div>
+  <h1>Seasonal Marketing Planner</h1>
+  <div class="subtitle">Work backward from your release dates &mdash; every launch beat on a real calendar</div>
+  <div class="weektag">Seasonal Novella Write-Along</div>
+</header>
+
+<div class="container">
+
+  <div class="intro-box">
+    <p><strong>A release date isn't a plan &mdash; it's a deadline with a costume on.</strong> The plan is everything that has to happen <em>before</em> that date: draft, edits, cover, ARCs, swaps, newsletter, countdown. This planner takes each release date and rolls out the full timeline backward, so you can see months ahead whether your season actually fits.</p>
+    <p>Bring your lineup from the <a href="seasonal-trope-workbook.html">Seasonal Trope Workbook</a>, give each book a length and a date, and print the master calendar at the bottom. Your work autosaves in this browser.</p>
+  </div>
+
+  <div id="importBar"></div>
+
+  <!-- STEP 1 -->
+  <div class="section">
+    <div class="step">Step 1</div>
+    <h2>How Many Seasonal Releases?</h2>
+    <p class="helptext">Be honest about your pace. One well-marketed seasonal book beats three rushed ones &mdash; and novellas count.</p>
+    <div class="count-pick" id="countPick">
+      <div class="count-opt" data-n="1"><div class="n">1</div><div class="d">One flagship seasonal release</div></div>
+      <div class="count-opt" data-n="2"><div class="n">2</div><div class="d">Two waves, e.g. Summer + Christmas</div></div>
+      <div class="count-opt" data-n="3"><div class="n">3</div><div class="d">Three waves across the year</div></div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="section">
+    <div class="step">Step 2</div>
+    <h2>Your Releases &amp; Their Timelines</h2>
+    <p class="helptext">Set a title, wave, book length, and release date for each book. The length changes the timeline &mdash; a novella and a novel do not need the same runway. Everything below updates instantly.</p>
+    <div id="books"></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="section">
+    <div class="step">Step 3</div>
+    <h2>Your Marketing Channels</h2>
+    <p class="helptext">Click the channels you'll actually run this quarter &mdash; each one drops its own dated tasks into the master calendar below. Fewer channels done consistently beats all of them done once.</p>
+    <div class="chan-grid" id="chanGrid"></div>
+  </div>
+
+  <!-- THIS WEEK -->
+  <div class="section">
+    <h2>This Week</h2>
+    <p class="helptext">The whole point of planning early: knowing what today asks of you. This is the next seven days only.</p>
+    <div id="weekOut"></div>
+  </div>
+
+  <!-- MASTER CALENDAR -->
+  <div class="section">
+    <h2>Master Seasonal Calendar</h2>
+    <p class="helptext">Every milestone and channel task from every book, merged in date order. This is your quarter on one page.</p>
+    <div class="mcal" id="masterCal"></div>
+    <div class="btnrow no-print">
+      <button class="btn btn-sm" onclick="downloadICS()">&#128197; Add to my calendar (.ics)</button>
+      <button class="btn btn-sm" onclick="copyMaster()">Copy as a text checklist</button>
+    </div>
+  </div>
+
+  <div class="print-wrap">
+    <button class="btn btn-gold" onclick="window.print()">Print / Save as PDF</button>
+    <div class="savebar">Your plan autosaves in this browser. <a onclick="clearAll()">Start over</a></div>
+  </div>
+
+</div>
+
+<footer>
+  The Invisible Pen &middot; Seasonal Novella Write-Along &middot; <a href="https://cph-jessica.github.io/tip-marketing-worksheets/">Worksheet Library</a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var WAVES = {
+  "none": {
+    "label": "Pick a wave…",
+    "emoji": "📘",
+    "cls": "none",
+    "releaseBy": null,
+    "hardEnd": null,
+    "opens": null
+  },
+  "valentines": {
+    "label": "Valentine's & New Year",
+    "emoji": "💘",
+    "cls": "valentines",
+    "releaseBy": "-01-20",
+    "hardEnd": "-02-14",
+    "opens": "-01-01"
+  },
+  "spring": {
+    "label": "Spring & Fresh Start",
+    "emoji": "🌷",
+    "cls": "spring",
+    "releaseBy": "-03-15",
+    "hardEnd": "-05-15",
+    "opens": "-02-15"
+  },
+  "summer": {
+    "label": "Summer & Beach Read",
+    "emoji": "🏖️",
+    "cls": "summer",
+    "releaseBy": "-06-01",
+    "hardEnd": "-08-15",
+    "opens": "-05-15"
+  },
+  "spooky": {
+    "label": "Spooky Season",
+    "emoji": "🎃",
+    "cls": "spooky",
+    "releaseBy": "-10-01",
+    "hardEnd": "-10-31",
+    "opens": "-08-15"
+  },
+  "autumn": {
+    "label": "Cozy Autumn",
+    "emoji": "🍂",
+    "cls": "autumn",
+    "releaseBy": "-10-20",
+    "hardEnd": "-11-25",
+    "opens": "-09-15"
+  },
+  "christmas": {
+    "label": "Christmas & Holiday",
+    "emoji": "🎄",
+    "cls": "christmas",
+    "releaseBy": "-11-15",
+    "hardEnd": "-12-20",
+    "opens": "-10-01"
+  }
+};
+
+/* Book length drives the runway. A novella and a novel should never
+   get the same timeline — that was the old planner's biggest lie. */
+var SCOPES = {
+  short:   { label: "Short read (~15k)",  words: 15000, draft: -49, edits: -35, cover: -28, arc: -24 },
+  novella: { label: "Novella (~28k)",     words: 28000, draft: -56, edits: -42, cover: -35, arc: -28 },
+  novel:   { label: "Novel (~75k)",       words: 75000, draft: -84, edits: -56, cover: -42, arc: -30 }
+};
+
+function milestones(scopeKey) {
+  var s = SCOPES[scopeKey] || SCOPES.novella;
+  return [
+    [s.draft, "Draft finished", "Full manuscript done — everything after this is polish and promo."],
+    [s.edits, "Edits complete", "Self-edits + editor/proof pass wrapped."],
+    [s.cover, "Cover & blurb final", "Seasonal cover, trope-forward blurb, keywords set."],
+    [s.arc,   "ARC copies out", "Review team gets the book — four weeks is the courtesy window."],
+    [-21, "Preorder live + swaps booked", "Store page up; newsletter swaps and promo slots locked in."],
+    [-14, "Countdown begins", "Newsletter tease + first social countdown posts."],
+    [-7,  "Final week prep", "ARC review nudge; swap creatives delivered; launch posts scheduled."],
+    [0,   "LAUNCH DAY", "Newsletter blast, community post, every social channel, all links checked."],
+    [3,   "Early push", "Share first reviews; thank-you + social proof posts."],
+    [7,   "Second wave", "Newsletter re-send to non-openers; check ads and also-boughts."],
+    [14,  "Cross-promo", "Point this book's readers at your next release or backlist."]
+  ];
+}
+
+/* Each channel now earns its place by generating real dated tasks. */
+var CHANNELS = [
+  ["Newsletter", "Your list is the launch engine — tease, blast, re-send.",
+    [[-14,"Newsletter: tease the cover + preorder"],[0,"Newsletter: launch blast"],[7,"Newsletter: re-send to non-openers"]]],
+  ["Newsletter swaps", "BookClicker & co. — book slots 3+ weeks out.",
+    [[-35,"Book swap slots for launch week"],[-7,"Deliver swap creatives + links"]]],
+  ["Facebook group / page", "Countdown posts, cover reveal, launch-day party.",
+    [[-21,"Cover reveal post"],[0,"Launch-day party post"]]],
+  ["Instagram / TikTok", "Seasonal aesthetic is free attention in season.",
+    [[-14,"Start seasonal countdown content"],[0,"Launch reel / TikTok"]]],
+  ["ARC / review team", "Social proof ready on launch day.",
+    [[-35,"Recruit / confirm ARC readers"],[-7,"Nudge ARC team for launch-day reviews"]]],
+  ["Amazon / FB ads", "Only if budget allows — seasonal keywords get pricey as the season peaks.",
+    [[-3,"Ads live on seasonal keywords"],[7,"Review ad spend, cut the losers"]]],
+  ["Threads / X", "Low-lift countdown reposts.",
+    [[-7,"Daily countdown reposts begin"]]],
+  ["Preorder campaign", "Rank spike on day one from stacked preorders.",
+    [[-21,"Preorder page live"],[-1,"Final preorder push"]]]
+];
+
+var DEFAULT_BOOK = { title: "", wave: "none", date: "", scope: "novella", written: 0 };
+var state = { count: 1, books: [], channels: [] };
+var KEY = "tip-seasonal-marketing-planner";
+var WORKBOOK_KEY = "tip-seasonal-trope-workbook";
+
+function saveAll() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+function loadAll() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var s = JSON.parse(raw);
+      if (s && Array.isArray(s.books)) {
+        state.count = s.count || 1;
+        state.channels = Array.isArray(s.channels) ? s.channels : [];
+        state.books = s.books.map(function(b){
+          return {
+            title:   b.title   || "",
+            wave:    (b.wave && WAVES[b.wave]) ? b.wave : "none",
+            date:    b.date    || "",
+            scope:   (b.scope && SCOPES[b.scope]) ? b.scope : "novella",
+            written: +b.written || 0
+          };
+        });
+      }
+    }
+  } catch(e) {}
+  while (state.books.length < 3) state.books.push(Object.assign({}, DEFAULT_BOOK));
+}
+function clearAll() {
+  if (!confirm("Clear the whole plan and start over?")) return;
+  try { localStorage.removeItem(KEY); } catch(e) {}
+  location.reload();
+}
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&"+"quot;");
+}
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+}
+function copyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ toast("Copied to clipboard"); }, function(){ fb(txt); });
+  } else { fb(txt); }
+  function fb(t2) {
+    var ta = document.createElement('textarea');
+    ta.value = t2; ta.style.position="fixed"; ta.style.left="-9999px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast("Copied to clipboard"); }
+    catch(e) { toast("Couldn't copy — select and copy manually"); }
+    document.body.removeChild(ta);
+  }
+}
+
+function fmt(d) { return d.toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric" }); }
+function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function parseDate(s) {
+  if (!s) return null;
+  var p = s.split("-");
+  if (p.length !== 3) return null;
+  return new Date(+p[0], +p[1]-1, +p[2]);
+}
+function today0() { var t = new Date(); t.setHours(0,0,0,0); return t; }
+
+/* ---------------- Import from the Trope Workbook ---------------- */
+function readWorkbook() {
+  try {
+    var raw = localStorage.getItem(WORKBOOK_KEY);
+    if (!raw) return null;
+    var s = JSON.parse(raw);
+    if (!s || !s.waves) return null;
+    var found = [];
+    Object.keys(WAVES).filter(function(k){ return k !== "none"; }).forEach(function(k){
+      var w = s.waves[k];
+      if (w && w.wrapper && Array.isArray(w.tropes) && w.tropes.length) {
+        found.push({ wave: k, title: w.title || "", wrapper: w.wrapper });
+      }
+    });
+    return found.length ? found : null;
+  } catch(e) { return null; }
+}
+
+function renderImport() {
+  var wb = readWorkbook();
+  var bar = document.getElementById('importBar');
+  if (!wb) { bar.innerHTML = ""; return; }
+  var names = wb.map(function(x){
+    return (WAVES[x.wave] ? WAVES[x.wave].emoji + " " : "") + (x.title || WAVES[x.wave].label);
+  }).join(", ");
+  bar.innerHTML = '<div class="importbar"><div class="it">' +
+    '<b>Found your Seasonal Trope Workbook.</b> ' + wb.length + ' book' + (wb.length > 1 ? 's' : '') +
+    ' ready to import: ' + esc(names) + '.</div>' +
+    '<button class="btn btn-sm no-print" onclick="importWorkbook()">Import into my plan</button></div>';
+}
+
+function importWorkbook() {
+  var wb = readWorkbook();
+  if (!wb) { toast("No workbook data found in this browser"); return; }
+  if (!confirm("Import " + wb.length + " book" + (wb.length>1?"s":"") + " from the Trope Workbook?\n\nTitles and waves will be filled in. Your release dates and lengths are kept.")) return;
+  wb.forEach(function(x, i){
+    if (i > 2) return;
+    var b = state.books[i];
+    b.title = x.title || b.title;
+    b.wave = x.wave;
+  });
+  state.count = Math.min(3, Math.max(state.count, wb.length));
+  saveAll(); renderAll();
+  toast("Imported — set a date for each book");
+}
+
+/* ---------------- Warnings + pace ---------------- */
+function bookWarnings(b, idx) {
+  var html = "";
+  var rd = parseDate(b.date);
+  if (!rd) return html;
+  var w = WAVES[b.wave];
+  var yr = rd.getFullYear();
+
+  if (w && w.releaseBy) {
+    var sweet = parseDate(yr + w.releaseBy);
+    var hard  = parseDate(yr + w.hardEnd);
+    var opens = parseDate(yr + w.opens);
+    if (rd < opens) {
+      html += '<div class="warn bad">⚠️ This date is <b>before the ' + w.label + ' buy window opens</b> (readers start shopping around ' + fmt(opens) + '). Releasing this early means launching to an audience that isn\'t looking yet — push the date later.</div>';
+    } else if (rd > hard) {
+      html += '<div class="warn bad">⚠️ This date is <b>past the ' + w.label + ' buy window</b> (ends ' + fmt(hard) + '). Readers have moved on — pull the date earlier or make this next year\'s book on purpose.</div>';
+    } else if (rd > sweet) {
+      html += '<div class="warn note">⏰ Past the sweet spot (release by ' + fmt(sweet) + '). Still inside the window, but you\'ll have less runway — lean harder on preorders and swaps.</div>';
+    } else {
+      html += '<div class="warn good">✓ Nicely inside the ' + w.label + ' buy window.</div>';
+    }
+  }
+
+  state.books.slice(0, state.count).forEach(function(other, j){
+    if (j === idx) return;
+    var od = parseDate(other.date);
+    if (od && Math.abs((od - rd) / 86400000) < 14 && j < idx) {
+      html += '<div class="warn note">📚 Within two weeks of Book ' + (j+1) + '. Doable, but stagger your newsletter sends so you\'re not blasting the same list twice in one week.</div>';
+    }
+  });
+  return html;
+}
+
+/* The reality check: can you actually write this in the time left? */
+function paceBlock(b) {
+  var rd = parseDate(b.date);
+  if (!rd) return "";
+  var s = SCOPES[b.scope] || SCOPES.novella;
+  var draftDue = addDays(rd, s.draft);
+  var t = today0();
+  var daysLeft = Math.round((draftDue - t) / 86400000);
+  var weeksLeft = daysLeft / 7;
+  var remaining = Math.max(0, s.words - (+b.written || 0));
+
+  if (daysLeft <= 0) {
+    return '<div class="pace"><div class="ph"><span class="big">Draft was due ' + fmt(draftDue) + '</span>' +
+      '<span class="lbl">Overdue</span></div>' +
+      '<div class="verdict">Your draft-done date has already passed for this release date. Two honest options: <b>shorten the book</b> (drop to a shorter length above) or <b>move the release date later in the window</b>. Pretending it still fits is how December 23rd launches happen.</div></div>';
+  }
+  if (remaining === 0) {
+    return '<div class="pace"><div class="ph"><span class="big">Draft already done ✓</span><span class="lbl">Nothing left to write</span></div>' +
+      '<div class="track"><div class="fill ok" style="width:100%"></div></div>' +
+      '<div class="verdict">Straight into edits. Your next real deadline is <b>' + fmt(addDays(rd, s.edits)) + '</b>.</div></div>';
+  }
+
+  /* Band on words per DAY — that's how drafting actually feels, and it's
+     the number the verdict quotes. (Weekly total is shown alongside.) */
+  var perDay  = Math.round(remaining / daysLeft);
+  var perWeek = Math.round(remaining / Math.max(weeksLeft, 0.15));
+  var cls, verdict;
+  if (perDay <= 700) {
+    cls = "ok";
+    verdict = "That's a comfortable pace. You have room for a bad week and a life.";
+  } else if (perDay <= 1200) {
+    cls = "ok";
+    verdict = "A real but genuinely doable pace. Protect your writing days and this lands.";
+  } else if (perDay <= 2000) {
+    cls = "push";
+    verdict = "This is a sprint — every day, no days off. Doable if drafting is your main focus this month, but you have no margin for a sick week. Consider dropping one length tier for breathing room.";
+  } else {
+    cls = "hard";
+    verdict = "⚠️ Every single day with no days off — this plan is not real for most writers. Drop to a shorter length above, or move this book to a later wave. Deciding that now is a win; discovering it the week before is not.";
+  }
+  var pct = Math.max(6, Math.min(100, Math.round(100 * (perDay / 2000))));
+
+  return '<div class="pace">' +
+    '<div class="ph"><span class="big">' + perDay.toLocaleString() + ' words / day</span>' +
+    '<span class="lbl">' + remaining.toLocaleString() + ' words in ' + daysLeft + ' days &middot; ' + perWeek.toLocaleString() + '/week</span></div>' +
+    '<div class="track"><div class="fill ' + cls + '" style="width:' + pct + '%"></div></div>' +
+    '<div class="verdict">' + verdict + ' Draft due <b>' + fmt(draftDue) + '</b>.</div></div>';
+}
+
+/* ---------------- Render ---------------- */
+function renderCount() {
+  document.querySelectorAll('#countPick .count-opt').forEach(function(el){
+    el.classList.toggle('selected', +el.dataset.n === state.count);
+    el.onclick = function(){ state.count = +el.dataset.n; saveAll(); renderAll(); };
+  });
+}
+
+function renderBooks() {
+  var wrap = document.getElementById('books');
+  wrap.innerHTML = "";
+  var t = today0();
+
+  state.books.slice(0, state.count).forEach(function(b, i){
+    var w = WAVES[b.wave] || WAVES.none;
+    var card = document.createElement('div');
+    card.className = "book-card " + w.cls;
+
+    var head = '<div class="bc-head"><span>' + w.emoji + ' Book ' + (i+1) + (b.title ? ': ' + esc(b.title) : '') +
+      '</span><span class="wavelabel">' + (b.wave !== "none" ? w.label : 'No wave picked yet') + '</span></div>';
+
+    var body = '<div class="bc-body"><div class="form-row">';
+    body += '<div><label>Working title</label><input type="text" data-i="' + i + '" data-f="title" value="' + esc(b.title) + '" placeholder="Book ' + (i+1) + '"></div>';
+    body += '<div><label>Seasonal wave</label><select data-i="' + i + '" data-f="wave">';
+    Object.keys(WAVES).forEach(function(k){
+      body += '<option value="' + k + '"' + (b.wave === k ? ' selected' : '') + '>' +
+        (k === "none" ? "Pick a wave…" : WAVES[k].emoji + " " + WAVES[k].label) + '</option>';
+    });
+    body += '</select></div>';
+    body += '<div><label>Release date</label><input type="date" data-i="' + i + '" data-f="date" value="' + esc(b.date) + '"></div>';
+    body += '</div><div class="form-row">';
+    body += '<div><label>Book length</label><select data-i="' + i + '" data-f="scope">';
+    Object.keys(SCOPES).forEach(function(k){
+      body += '<option value="' + k + '"' + (b.scope === k ? ' selected' : '') + '>' + SCOPES[k].label + '</option>';
+    });
+    body += '</select></div>';
+    body += '<div><label>Words written so far <span class="opt">(0 if you haven\'t started)</span></label>' +
+            '<input type="text" inputmode="numeric" data-i="' + i + '" data-f="written" value="' + (+b.written || 0) + '"></div>';
+    body += '</div>';
+
+    body += bookWarnings(b, i);
+    body += paceBlock(b);
+
+    var rd = parseDate(b.date);
+    if (rd) {
+      body += '<div class="timeline">';
+      milestones(b.scope).forEach(function(m){
+        var d = addDays(rd, m[0]);
+        var cls = "ms" + (m[0] === 0 ? " launch" : "") + (d < t && m[0] !== 0 ? " past" : "");
+        body += '<div class="' + cls + '"><div class="msdate">' + fmt(d) + '</div><div class="mslabel"><b>' + m[1] + '</b><span class="sub">' + m[2] + '</span></div></div>';
+      });
+      body += '</div>';
+    } else {
+      body += '<p class="empty">Set a release date to roll out this book\'s full timeline.</p>';
+    }
+    body += '</div>';
+
+    card.innerHTML = head + body;
+    wrap.appendChild(card);
+  });
+
+  wrap.querySelectorAll('input, select').forEach(function(el){
+    el.addEventListener('change', function(){
+      var f = el.dataset.f;
+      var v = el.value;
+      if (f === "written") v = Math.max(0, parseInt(String(v).replace(/[^0-9]/g,""), 10) || 0);
+      state.books[+el.dataset.i][f] = v;
+      saveAll(); renderAll();
+    });
+  });
+}
+
+function renderChannels() {
+  var wrap = document.getElementById('chanGrid');
+  wrap.innerHTML = "";
+  CHANNELS.forEach(function(c){
+    var sel = state.channels.indexOf(c[0]) >= 0;
+    var div = document.createElement('div');
+    div.className = "chan" + (sel ? " selected" : "");
+    div.innerHTML = '<span class="cname"><b>' + (sel ? "✓ " : "") + c[0] + '</b>' + c[1] +
+      '<span class="adds">Adds ' + c[2].length + ' dated task' + (c[2].length > 1 ? 's' : '') + ' per book</span></span>';
+    div.onclick = function(){
+      var i = state.channels.indexOf(c[0]);
+      if (i >= 0) state.channels.splice(i,1); else state.channels.push(c[0]);
+      saveAll(); renderChannels(); renderWeek(); renderMaster();
+    };
+    wrap.appendChild(div);
+  });
+}
+
+/* Build the merged item list once — milestones + channel tasks. */
+function allItems() {
+  var items = [];
+  state.books.slice(0, state.count).forEach(function(b, i){
+    var rd = parseDate(b.date);
+    if (!rd) return;
+    var w = WAVES[b.wave] || WAVES.none;
+    var name = b.title || ("Book " + (i+1));
+    milestones(b.scope).forEach(function(m){
+      items.push({ d: addDays(rd, m[0]), book: name, cls: w.cls, emoji: w.emoji,
+                   label: m[1], sub: m[2], launch: m[0] === 0, channel: false });
+    });
+    CHANNELS.forEach(function(c){
+      if (state.channels.indexOf(c[0]) < 0) return;
+      c[2].forEach(function(task){
+        items.push({ d: addDays(rd, task[0]), book: name, cls: w.cls, emoji: w.emoji,
+                     label: task[1], sub: c[0], launch: false, channel: true });
+      });
+    });
+  });
+  items.sort(function(a,b){ return a.d - b.d || (a.channel === b.channel ? 0 : (a.channel ? 1 : -1)); });
+  return items;
+}
+
+function renderWeek() {
+  var out = document.getElementById('weekOut');
+  var t = today0();
+  var end = addDays(t, 7);
+  var items = allItems().filter(function(it){ return it.d >= t && it.d < end; });
+
+  var html = '<div class="weekbox"><h3>Your next seven days</h3>' +
+    '<div class="range">' + fmt(t) + ' &ndash; ' + fmt(addDays(t, 6)) + '</div>';
+  if (!items.length) {
+    var upcoming = allItems().filter(function(it){ return it.d >= end; });
+    if (!upcoming.length) {
+      html += '<p class="none">Nothing scheduled yet — set a release date above and this fills itself in.</p>';
+    } else {
+      var nx = upcoming[0];
+      html += '<p class="none">Nothing due this week. Next up: <b>' + esc(nx.label) + '</b> for <b>' + esc(nx.book) + '</b> on ' + fmt(nx.d) + '.</p>';
+    }
+  } else {
+    html += '<ul>';
+    items.forEach(function(it){
+      html += '<li><b>' + fmt(it.d) + '</b> — ' + esc(it.label) + ' <span style="opacity:0.8">(' + esc(it.book) + ')</span></li>';
+    });
+    html += '</ul>';
+  }
+  html += '</div>';
+  out.innerHTML = html;
+}
+
+function renderMaster() {
+  var items = allItems();
+  var out = document.getElementById('masterCal');
+  if (!items.length) {
+    out.innerHTML = '<p class="empty">Set at least one release date above and the merged calendar builds itself here.</p>';
+    return;
+  }
+  var t = today0();
+  var byMonth = {};
+  items.forEach(function(it){
+    var k = it.d.toLocaleDateString("en-US", { month:"long", year:"numeric" });
+    (byMonth[k] = byMonth[k] || []).push(it);
+  });
+  var html = "";
+  Object.keys(byMonth).forEach(function(mon){
+    html += "<h3>" + mon + "</h3><table><tbody>";
+    byMonth[mon].forEach(function(it){
+      var rowcls = (it.channel ? "chanrow " : "") + (it.d < t ? "pastrow" : "");
+      html += '<tr class="' + rowcls.trim() + '"><td style="white-space:nowrap;"><b>' + fmt(it.d) + '</b></td>' +
+        '<td><span class="pill ' + it.cls + '">' + it.emoji + ' ' + esc(it.book) + '</span></td>' +
+        '<td class="' + (it.channel ? 'task' : '') + '">' +
+        (it.launch ? "<b>🚀 " + esc(it.label) + "</b>" : esc(it.label)) +
+        (it.channel ? ' <span style="color:var(--gray);font-size:0.85em;">· ' + esc(it.sub) + '</span>' : '') +
+        '</td></tr>';
+    });
+    html += "</tbody></table>";
+  });
+  out.innerHTML = html;
+}
+
+/* ---------------- Exports ---------------- */
+function pad(n) { return String(n).padStart(2,"0"); }
+function icsDate(d) { return d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()); }
+function icsFold(s) { return s.replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n"); }
+
+function downloadICS() {
+  var items = allItems();
+  if (!items.length) { toast("Set a release date first"); return; }
+  var now = new Date();
+  var stamp = now.getUTCFullYear() + pad(now.getUTCMonth()+1) + pad(now.getUTCDate()) + "T" +
+              pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + "Z";
+  var lines = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//The Invisible Pen//Seasonal Marketing Planner//EN","CALSCALE:GREGORIAN"
+  ];
+  items.forEach(function(it, i){
+    lines.push("BEGIN:VEVENT");
+    lines.push("UID:tip-seasonal-" + i + "-" + icsDate(it.d) + "@theinvisiblepen");
+    lines.push("DTSTAMP:" + stamp);
+    lines.push("DTSTART;VALUE=DATE:" + icsDate(it.d));
+    lines.push("DTEND;VALUE=DATE:" + icsDate(addDays(it.d, 1)));
+    lines.push("SUMMARY:" + icsFold(it.book + " — " + it.label));
+    lines.push("DESCRIPTION:" + icsFold(it.sub || ""));
+    lines.push("END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+
+  var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "seasonal-launch-plan.ics";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 500);
+  toast("Downloaded — open it to add to your calendar");
+}
+
+function copyMaster() {
+  var items = allItems();
+  if (!items.length) { toast("Set a release date first"); return; }
+  var lines = ["SEASONAL LAUNCH CHECKLIST", ""];
+  var lastMon = "";
+  items.forEach(function(it){
+    var mon = it.d.toLocaleDateString("en-US", { month:"long", year:"numeric" });
+    if (mon !== lastMon) { lines.push("", mon.toUpperCase()); lastMon = mon; }
+    lines.push("[ ] " + fmt(it.d) + " — " + it.book + " — " + it.label);
+  });
+  copyText(lines.join("\n"));
+}
+
+function renderAll() {
+  renderImport();
+  renderCount();
+  renderBooks();
+  renderChannels();
+  renderWeek();
+  renderMaster();
+}
+
+loadAll();
+renderAll();
+</script>
+</body>
+</html>

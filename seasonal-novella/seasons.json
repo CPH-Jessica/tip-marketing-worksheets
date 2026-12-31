@@ -1,0 +1,652 @@
+{
+  "_about": "Seasonal Novella Write-Along engine. Waves are the seasonal shelves readers buy from; cohorts are the five-class runs. Edit here, then run tools/build_cohort.py. Dates in waves are month-day; windows are Jessica's working estimates and should be checked against sales history before a cohort is announced.",
+  "waves": {
+    "valentines": {
+      "label": "Valentine's & New Year",
+      "emoji": "💘",
+      "cls": "valentines",
+      "buy": "Jan 1 – Feb 14",
+      "releaseBy": "Jan 20",
+      "sweet": "Jan 5 – 15",
+      "releaseByMD": [
+        0,
+        20
+      ],
+      "hardEndMD": [
+        1,
+        14
+      ],
+      "opensMD": [
+        0,
+        1
+      ],
+      "kw": "valentines",
+      "adj": "valentine",
+      "kwTitle": "Valentine's",
+      "seasonNoun": "Valentine's Day",
+      "seasonTime": "Valentine's week",
+      "seasonEvent": "Valentine's Day",
+      "offMonth": "August",
+      "promise": "heart-on-sleeve swoon",
+      "promiseNoRom": "a fresh-start glow",
+      "tags": [
+        "ValentinesRomance",
+        "ValentinesDay",
+        "NewYearNewLove",
+        "RomanceReads"
+      ],
+      "tagsNoRom": [
+        "ValentinesReads",
+        "NewYearReads",
+        "CozyWinter",
+        "BookishCommunity"
+      ],
+      "searchExamples": "\"secret admirer valentines romance,\" \"grumpy sunshine valentines day romance\"",
+      "timeMarkers": "the card aisle, red roses marked up, the New Year's lights still up, slush in the parking lot, a reservation that was hard to get",
+      "wrappers": [
+        [
+          "Valentine's wedding pressure",
+          "valentines wedding"
+        ],
+        [
+          "New Year's kiss aftermath",
+          "new years kiss"
+        ],
+        [
+          "Anti-Valentine's pact",
+          "anti valentines"
+        ],
+        [
+          "Secret admirer",
+          "secret admirer"
+        ],
+        [
+          "Florist or chocolatier in February",
+          "florist romance"
+        ],
+        [
+          "Blind date gone wrong",
+          "blind date"
+        ],
+        [
+          "Galentine's getaway",
+          "galentines"
+        ],
+        [
+          "Snowbound Valentine's",
+          "snowed in valentines"
+        ],
+        [
+          "Small-town sweetheart dance",
+          "sweetheart dance"
+        ],
+        [
+          "Cupid's matchmaking bet",
+          "matchmaker"
+        ],
+        [
+          "Ski weekend for singles",
+          "ski resort"
+        ],
+        [
+          "Resolution to stay single",
+          "new year resolution"
+        ]
+      ],
+      "seasonMoment": "Valentine's Day",
+      "searchExamplePlain": "secret admirer grumpy sunshine valentines romance",
+      "buyWindowText": "from New Year's Day to Valentine's Day",
+      "sweetSpotText": "in the first half of January"
+    },
+    "spring": {
+      "label": "Spring & Fresh Start",
+      "emoji": "🌷",
+      "cls": "spring",
+      "buy": "Mar 1 – May 15",
+      "releaseBy": "Mar 15",
+      "sweet": "Mar 1 – 15",
+      "releaseByMD": [
+        2,
+        15
+      ],
+      "hardEndMD": [
+        4,
+        15
+      ],
+      "opensMD": [
+        1,
+        15
+      ],
+      "kw": "spring",
+      "adj": "spring",
+      "kwTitle": "Spring",
+      "seasonNoun": "spring",
+      "seasonTime": "the turn of spring",
+      "seasonEvent": "the wedding",
+      "offMonth": "October",
+      "promise": "fresh-start butterflies",
+      "promiseNoRom": "fresh-start comfort",
+      "tags": [
+        "SpringRomance",
+        "SpringReads",
+        "SmallTownRomance",
+        "FreshStart"
+      ],
+      "tagsNoRom": [
+        "SpringReads",
+        "CozyMystery",
+        "SmallTownMystery",
+        "FreshStart"
+      ],
+      "searchExamples": "\"wedding season small town romance,\" \"spring break enemies to lovers romance\"",
+      "timeMarkers": "mud on the porch, the first open window, seed trays on the sill, graduation gowns, rain on the roof",
+      "wrappers": [
+        [
+          "Spring break",
+          "spring break"
+        ],
+        [
+          "Wedding season",
+          "wedding romance"
+        ],
+        [
+          "Easter homecoming",
+          "easter romance"
+        ],
+        [
+          "Small-town spring festival",
+          "spring festival"
+        ],
+        [
+          "Flower farm or garden center",
+          "flower farm"
+        ],
+        [
+          "Baseball season",
+          "baseball romance"
+        ],
+        [
+          "Fixer-upper before the season",
+          "fixer upper"
+        ],
+        [
+          "Graduation reunion",
+          "reunion romance"
+        ],
+        [
+          "Rainy-day bookshop",
+          "bookshop romance"
+        ],
+        [
+          "Prom chaperones",
+          "prom"
+        ],
+        [
+          "Farm in mud season",
+          "farm romance"
+        ],
+        [
+          "Spring training",
+          "spring training"
+        ]
+      ],
+      "seasonMoment": "the heart of spring",
+      "searchExamplePlain": "wedding season grumpy sunshine spring romance",
+      "buyWindowText": "from early March to mid May",
+      "sweetSpotText": "in the first half of March"
+    },
+    "summer": {
+      "label": "Summer & Beach Read",
+      "emoji": "🏖️",
+      "cls": "summer",
+      "buy": "May 15 – Aug 15",
+      "releaseBy": "Jun 1",
+      "sweet": "May 15 – Jun 5",
+      "releaseByMD": [
+        5,
+        1
+      ],
+      "hardEndMD": [
+        7,
+        15
+      ],
+      "opensMD": [
+        4,
+        15
+      ],
+      "kw": "summer",
+      "adj": "beach read",
+      "kwTitle": "Summer",
+      "seasonNoun": "summer",
+      "seasonTime": "the height of summer",
+      "seasonEvent": "the Fourth",
+      "offMonth": "January",
+      "promise": "sun-warmed escape",
+      "promiseNoRom": "sun-warmed escape",
+      "tags": [
+        "BeachRead",
+        "SummerRomance",
+        "SummerReads",
+        "VacationRomance"
+      ],
+      "tagsNoRom": [
+        "BeachReads",
+        "SummerReads",
+        "VacationReads",
+        "BookishCommunity"
+      ],
+      "searchExamples": "\"beach house small town romance,\" \"grumpy sunshine summer romance\"",
+      "timeMarkers": "sunscreen on the counter, the ferry schedule taped to the fridge, fireworks stands going up, the last cold drink in the cooler, sand in the sheets",
+      "wrappers": [
+        [
+          "Summer resort romance",
+          "resort romance"
+        ],
+        [
+          "Summer share house",
+          "beach house"
+        ],
+        [
+          "Fourth of July hometown reunion",
+          "fourth of july"
+        ],
+        [
+          "Beach town bookshop",
+          "beach town"
+        ],
+        [
+          "Lifeguard or surf instructor",
+          "lifeguard romance"
+        ],
+        [
+          "Lake house summer",
+          "lake house"
+        ],
+        [
+          "Summer camp counselors",
+          "summer camp"
+        ],
+        [
+          "Destination wedding",
+          "destination wedding"
+        ],
+        [
+          "Boardwalk ice cream stand",
+          "boardwalk"
+        ],
+        [
+          "Sailing charter",
+          "sailing romance"
+        ],
+        [
+          "Road trip",
+          "road trip"
+        ],
+        [
+          "Summer festival or county fair",
+          "summer festival"
+        ]
+      ],
+      "seasonMoment": "the heart of summer",
+      "searchExamplePlain": "beach house grumpy sunshine summer romance",
+      "buyWindowText": "from mid May to mid August",
+      "sweetSpotText": "from mid May to the first days of June"
+    },
+    "spooky": {
+      "label": "Spooky Season",
+      "emoji": "🎃",
+      "cls": "spooky",
+      "buy": "Sept 1 – Oct 31",
+      "releaseBy": "Oct 1",
+      "sweet": "Sept 15 – 25",
+      "releaseByMD": [
+        9,
+        1
+      ],
+      "hardEndMD": [
+        9,
+        31
+      ],
+      "opensMD": [
+        7,
+        15
+      ],
+      "kw": "halloween",
+      "adj": "spooky",
+      "kwTitle": "Halloween",
+      "seasonNoun": "Halloween",
+      "seasonTime": "spooky season",
+      "seasonEvent": "Halloween",
+      "offMonth": "April",
+      "promise": "shivers with their swoon",
+      "promiseNoRom": "atmosphere and a chill down the spine",
+      "tags": [
+        "SpookySeason",
+        "HalloweenRomance",
+        "WitchyRomance",
+        "FallReads"
+      ],
+      "tagsNoRom": [
+        "SpookySeason",
+        "HalloweenReads",
+        "CozyMystery",
+        "FallReads"
+      ],
+      "searchExamples": "\"haunted house halloween romance,\" \"witchy grumpy sunshine romance\"",
+      "timeMarkers": "the porch pumpkins going soft, costume racks picked over, fog on the field, the smell of leaf smoke",
+      "wrappers": [
+        [
+          "Haunted inn / house",
+          "haunted house"
+        ],
+        [
+          "Witchy heroine",
+          "witch"
+        ],
+        [
+          "Ghost hero(ine)",
+          "ghost"
+        ],
+        [
+          "Monster romance",
+          "monster"
+        ],
+        [
+          "Vampire / werewolf",
+          "vampire"
+        ],
+        [
+          "Gothic manor",
+          "gothic"
+        ],
+        [
+          "Cursed family / town",
+          "cursed"
+        ],
+        [
+          "Halloween festival",
+          "halloween festival"
+        ],
+        [
+          "Costume party mix-up",
+          "masquerade"
+        ],
+        [
+          "Paranormal investigator",
+          "paranormal"
+        ],
+        [
+          "Pumpkin farm at night",
+          "pumpkin patch"
+        ],
+        [
+          "Cemetery keeper",
+          "graveyard"
+        ]
+      ],
+      "seasonMoment": "Halloween night",
+      "searchExamplePlain": "haunted house grumpy sunshine halloween romance",
+      "buyWindowText": "from early September to Halloween",
+      "sweetSpotText": "in the second half of September"
+    },
+    "autumn": {
+      "label": "Cozy Autumn",
+      "emoji": "🍂",
+      "cls": "autumn",
+      "buy": "Sept 15 – Nov 25",
+      "releaseBy": "Oct 20",
+      "sweet": "Oct 1 – 15",
+      "releaseByMD": [
+        9,
+        20
+      ],
+      "hardEndMD": [
+        10,
+        25
+      ],
+      "opensMD": [
+        8,
+        15
+      ],
+      "kw": "fall",
+      "adj": "cozy autumn",
+      "kwTitle": "Autumn",
+      "seasonNoun": "autumn",
+      "seasonTime": "peak fall",
+      "seasonEvent": "Thanksgiving",
+      "offMonth": "April",
+      "promise": "sweater-weather comfort",
+      "promiseNoRom": "sweater-weather comfort",
+      "tags": [
+        "CozyFallReads",
+        "AutumnRomance",
+        "SmallTownRomance",
+        "PumpkinSpice"
+      ],
+      "tagsNoRom": [
+        "CozyFallReads",
+        "AutumnReads",
+        "SmallTownMystery",
+        "PumpkinSpice"
+      ],
+      "searchExamples": "\"apple orchard small town romance,\" \"harvest festival grumpy sunshine romance\"",
+      "timeMarkers": "the cider press running, leaves banked against the fence, the first frost on the windshield, the bake sale sign-up sheet",
+      "wrappers": [
+        [
+          "Harvest festival",
+          "harvest festival"
+        ],
+        [
+          "Apple orchard",
+          "apple orchard"
+        ],
+        [
+          "Pumpkin patch",
+          "pumpkin patch"
+        ],
+        [
+          "Cider mill / bakery",
+          "cider mill"
+        ],
+        [
+          "Small-town bake-off",
+          "baking competition"
+        ],
+        [
+          "Teacher, back to school",
+          "teacher"
+        ],
+        [
+          "Football season",
+          "football"
+        ],
+        [
+          "County fair",
+          "county fair"
+        ],
+        [
+          "Bookshop in fall",
+          "bookshop"
+        ],
+        [
+          "Thanksgiving homecoming",
+          "thanksgiving"
+        ],
+        [
+          "Cabin weekend",
+          "cabin"
+        ],
+        [
+          "Bonfire nights",
+          "bonfire"
+        ]
+      ],
+      "seasonMoment": "the heart of autumn",
+      "searchExamplePlain": "apple orchard grumpy sunshine fall romance",
+      "buyWindowText": "from mid September to late November",
+      "sweetSpotText": "in the first half of October"
+    },
+    "christmas": {
+      "label": "Christmas & Holiday",
+      "emoji": "🎄",
+      "cls": "christmas",
+      "buy": "Oct 1 – Dec 20",
+      "releaseBy": "Nov 15",
+      "sweet": "Nov 1 – 10",
+      "releaseByMD": [
+        10,
+        15
+      ],
+      "hardEndMD": [
+        11,
+        20
+      ],
+      "opensMD": [
+        9,
+        1
+      ],
+      "kw": "christmas",
+      "adj": "holiday",
+      "kwTitle": "Christmas",
+      "seasonNoun": "Christmas",
+      "seasonTime": "Christmas",
+      "seasonEvent": "Christmas",
+      "offMonth": "June",
+      "promise": "twinkle-light magic",
+      "promiseNoRom": "twinkle-light magic",
+      "tags": [
+        "ChristmasRomance",
+        "HolidayRomance",
+        "SnowedIn",
+        "ChristmasBooks"
+      ],
+      "tagsNoRom": [
+        "ChristmasBooks",
+        "HolidayReads",
+        "CozyChristmas",
+        "WinterReads"
+      ],
+      "searchExamples": "\"snowed in small town romance,\" \"grumpy sunshine christmas romance\"",
+      "timeMarkers": "the Advent calendar on the fridge, the tree still in its netting, the last ferry before the storm, church bells, wrapping paper on the floor",
+      "wrappers": [
+        [
+          "Snowed in",
+          "snowed in"
+        ],
+        [
+          "Christmas tree farm",
+          "christmas tree farm"
+        ],
+        [
+          "Holiday bake-off",
+          "christmas baking"
+        ],
+        [
+          "Secret Santa",
+          "secret santa"
+        ],
+        [
+          "Small-town Christmas festival",
+          "christmas festival"
+        ],
+        [
+          "Big-city exec comes home",
+          "coming home for christmas"
+        ],
+        [
+          "Innkeeper at the holidays",
+          "christmas inn"
+        ],
+        [
+          "Christmas wedding",
+          "christmas wedding"
+        ],
+        [
+          "Scrooge hero, sunshine heroine",
+          "grumpy christmas"
+        ],
+        [
+          "Mistletoe pact",
+          "mistletoe"
+        ],
+        [
+          "Holiday market",
+          "holiday market"
+        ],
+        [
+          "New Year's Eve countdown",
+          "new years eve"
+        ]
+      ],
+      "seasonMoment": "the holiday",
+      "searchExamplePlain": "snowed in grumpy sunshine Christmas romance",
+      "buyWindowText": "from early October to about December 20",
+      "sweetSpotText": "in the first ten days of November"
+    }
+  },
+  "cohorts": {
+    "christmas-2026": {
+      "status": "delivered",
+      "wave": "christmas",
+      "year": 2026,
+      "courseName": "Holiday Novella Write-Along",
+      "courseShort": "Holiday Novella",
+      "workshopName": "Q4 Holiday Release Workshop",
+      "book": "Christmas novella",
+      "bookTitleCase": "Christmas Novella",
+      "hol": "holiday",
+      "holAdj": "holiday",
+      "holCap": "Holiday",
+      "classes": [
+        "2026-10-08",
+        "2026-10-15",
+        "2026-10-22",
+        "2026-10-29",
+        "2026-11-05"
+      ],
+      "draftTarget": "2026-11-04",
+      "timeLong": "1:00–2:30 p.m. Eastern",
+      "timeET": "1:00&ndash;2:30pm ET",
+      "timePM": "1:00&ndash;2:30pm Eastern",
+      "clockNote": "Check your local calendar time, especially for November 5 after the Eastern clock change.",
+      "clockChangeMonth": "November",
+      "price": "$47",
+      "checkoutUrl": "https://payhip.com/buy?s=1&amp;cart_links%5B%5D=dgLbp&amp;qty%5BdgLbp%5D=1",
+      "examplePressure": "Christmas gift drive",
+      "runwayNote": "A draft finished on November 4 points to a late-window release or a deliberate decision that this is next year's Christmas book. Both are fine. Decide it on purpose.",
+      "outputDir": "../q4-holiday-workshop",
+      "_note": "Recorded for reference. The delivered pages live in q4-holiday-workshop/ and are not rebuilt by the engine."
+    },
+    "beach-read-2027": {
+      "status": "draft",
+      "wave": "summer",
+      "year": 2027,
+      "courseName": "Beach Read Write-Along",
+      "courseShort": "Beach Read",
+      "workshopName": "Summer Release Workshop",
+      "book": "summer novella",
+      "bookTitleCase": "Summer Novella",
+      "hol": "season",
+      "holAdj": "seasonal",
+      "holCap": "Season",
+      "classes": [
+        "2027-03-11",
+        "2027-03-18",
+        "2027-03-25",
+        "2027-04-01",
+        "2027-04-08"
+      ],
+      "draftTarget": "2027-04-07",
+      "timeLong": "1:00–2:30 p.m. Eastern",
+      "timeET": "1:00&ndash;2:30pm ET",
+      "timePM": "1:00&ndash;2:30pm Eastern",
+      "clockNote": "Check your local calendar time, especially from March 18 onward, after the Eastern clock change on March 14.",
+      "clockChangeMonth": "March",
+      "price": "$47",
+      "checkoutUrl": "#checkout-link-to-be-added",
+      "examplePressure": "Fourth of July cookout",
+      "runwayNote": "A draft finished on April 7 leaves about six weeks for editing and production before the late-May sweet spot. If that does not fit, aim for a July release inside the window, or decide on purpose that this is next year's summer book. Both are fine.",
+      "_draftBanner": "DRAFT: class dates, price, and checkout link are proposals until Jessica confirms them."
+    }
+  }
+}

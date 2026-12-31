@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{WORKSHOP_NAME}} — Sign Up | The Invisible Pen</title>
+<style>
+  :root {
+    /* The Invisible Pen brand — teal & gold, matched to the community banner */
+    --coral: #C9973B;        /* rich gold — primary buttons & accents */
+    --coral-light: #EBD3A0;  /* soft gold — subtitle text on teal */
+    --coral-dark: #A87A28;   /* deep gold — hovers & emphasis text */
+    --navy: #0E3E47;         /* deep teal — headers & headings */
+    --cream: #FBF8F1;        /* warm ivory background */
+    --gold: #D4A853;
+    --gold-light: #ecdcae;
+    --sage: #4E8578;         /* muted teal-green — small labels */
+    --text: #2D2D2D;
+    --gray: #666;
+    --light-gray: #ece7df;
+    --border: #D4CFC7;
+    --pumpkin: #C46A2B;
+    --pine: #2F5D3A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+  .container { max-width: 880px; margin: 0 auto; padding: 20px; }
+  header { background: var(--navy); color: white; padding: 40px 20px 34px; text-align: center; border-bottom: 4px solid var(--coral); }
+  header .brand { color: var(--gold); font-size: 0.8em; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px; }
+  header h1 { font-size: 2em; letter-spacing: 0.5px; }
+  header .subtitle { color: var(--coral-light); font-size: 1.05em; margin-top: 10px; font-style: italic; }
+  header .livetag { display:inline-block; margin-top:16px; background: var(--gold); color:var(--navy); font-weight:bold; font-size:0.72em; letter-spacing:2px; text-transform:uppercase; padding:6px 16px; border-radius:20px; }
+
+  .intro-box { background: white; border-left: 4px solid var(--coral); padding: 20px 22px; margin: 24px 0; border-radius: 0 8px 8px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .intro-box p { margin-bottom: 8px; }
+  .intro-box p:last-child { margin-bottom: 0; }
+
+  .section { background: white; border-radius: 8px; padding: 26px 28px; margin: 22px 0; border: 1px solid var(--light-gray); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .section > h2 { color: var(--navy); font-size: 1.4em; margin-bottom: 6px; border-bottom: 2px solid var(--coral); padding-bottom: 8px; }
+  .helptext { color: var(--gray); font-size: 0.94em; margin: 8px 0 14px; }
+
+  /* Three waves */
+  .waves { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:14px; margin:16px 0 6px; }
+  .wave { border-radius:10px; padding:18px; color:white; }
+  .wave.halloween { background: linear-gradient(160deg, #3d2a4a, #6b3fa0 130%); border-bottom:4px solid var(--pumpkin); }
+  .wave.autumn { background: linear-gradient(160deg, #7a4a1f, var(--pumpkin)); border-bottom:4px solid var(--gold); }
+  .wave.valentines { background: linear-gradient(160deg, #5a1f33, #b03a5b); }
+  .wave.spring { background: linear-gradient(160deg, #2f5a3a, #6aa84f); }
+  .wave.summer { background: linear-gradient(160deg, #1f4e5f, #2a9d8f); }
+  .wave.spooky { background: linear-gradient(160deg, #3d2a4a, #6b3fa0); }
+  .wave.christmas { background: linear-gradient(160deg, #1f3d2a, var(--pine)); border-bottom:4px solid #b23a3a; }
+  .wave .emoji { font-size:1.7em; }
+  .wave h3 { margin:6px 0 4px; font-size:1.15em; }
+  .wave .window { font-size:0.82em; opacity:0.92; }
+  .wave .window b { color:var(--gold-light); }
+
+  ul.benefits { margin: 8px 0 4px 22px; }
+  ul.benefits li { margin-bottom: 8px; }
+  ul.benefits li b { color: var(--navy); }
+
+  .details-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:8px 0; }
+  .details-grid .d { background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+  .details-grid .d .k { font-size:0.72em; text-transform:uppercase; letter-spacing:1.5px; color:var(--sage); font-weight:bold; margin-bottom:4px; }
+  .details-grid .d .v { color:var(--navy); font-weight:bold; }
+  .details-grid .d .n { font-size:0.85em; color:var(--gray); margin-top:3px; }
+
+  .tier-note { background:#f4ecd6; border-left:4px solid var(--gold); border-radius:0 8px 8px 0; padding:14px 18px; margin:14px 0; font-size:0.95em; }
+  .tier-note b { color:var(--navy); }
+
+  label { display: block; font-weight: bold; margin: 14px 0 5px; font-size: 0.95em; }
+  label .opt { font-weight:normal; color:var(--gray); font-size:0.88em; }
+  input[type="text"], input[type="email"], select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 5px; font-size: 1em; font-family: inherit; background: var(--cream); color: var(--text); }
+  input:focus, select:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 2px rgba(201,151,59,0.25); }
+  .form-row { display: flex; gap: 20px; flex-wrap: wrap; }
+  .form-row > div { flex: 1; min-width: 220px; }
+
+  .focus-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap:9px; margin-top:6px; }
+  .focus-opt { display:flex; align-items:center; gap:9px; padding:11px 13px; border:2px solid var(--light-gray); border-radius:7px; cursor:pointer; transition:all 0.15s; background:white; }
+  .focus-opt:hover { border-color: var(--coral-light); background: var(--cream); }
+  .focus-opt.selected { border-color: var(--coral); background: rgba(201,151,59,0.12); }
+  .focus-opt input { display:none; }
+  .focus-opt .fname { font-size:0.93em; }
+
+  .btn { background: var(--navy); color: white; border: 2px solid var(--gold); padding: 14px 34px; border-radius: 6px; font-size: 1.05em; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+  .btn:hover { background: #16545F; }
+  .btn:disabled { opacity:0.6; cursor:wait; }
+  .center { text-align:center; }
+
+  .thanks { display:none; text-align:center; padding: 30px 20px; }
+  .thanks .big { font-size:2.2em; }
+  .thanks h3 { color: var(--navy); font-size:1.3em; margin:10px 0 8px; }
+  .thanks p { color: var(--gray); max-width: 480px; margin: 0 auto 8px; }
+  .thanks .confirm { color: var(--coral-dark); font-weight: bold; }
+
+  .formerr { display:none; background:#fce3dc; border-left:4px solid #B23A3A; border-radius:0 8px 8px 0; padding:12px 16px; margin:12px 0; font-size:0.92em; color:#8a3524; }
+
+  footer { text-align: center; padding: 24px; color: var(--gray); font-size: 0.85em; border-top: 2px solid var(--gold-light); margin-top: 30px; }
+  footer a { color: var(--coral); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">The Invisible Pen</div>
+  <h1>{{WORKSHOP_NAME}}</h1>
+  <div class="subtitle">Plan your {{BOOK}}, write it with us, and choose your own release date</div>
+  <div class="livetag">STARTS {{C1_LONG}} &middot; {{TIME_ET}}</div>
+</header>
+
+<div class="container">
+
+  <div class="intro-box">
+    <p><strong>Our goal is a {{BOOK}} draft by {{DRAFT_MD}}.</strong> Start with a new idea or a draft you already have. We'll help you choose a manageable story, make room for the writing, and plan the work that comes after the draft.</p>
+    <p>Our five 90-minute classes begin {{C1_WD_MD}}. In that first class, choose your {{BOOK}}'s seasonal hook, tropes, scope, and writing plan, then start writing with optional coaching from Jessica. Every class includes protected writing time. You choose your own release date, with time for editing, proofreading, formatting, and the rest of your production work.</p>
+  </div>
+
+  <div class="section">
+    <h2>{{CONTEXT_HEADING}}</h2>
+    <p class="helptext">This write-along focuses on one {{BOOK}}. The other seasonal waves are background for future planning, not additional books to complete during these five weeks.</p>
+{{WAVE_CARDS}}
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>What You'll Leave With</h2>
+    <ul class="benefits">
+      <li><b>Your {{BOOK}} plan</b> &mdash; a chosen premise, manageable scope, and personal writing goals toward a {{DRAFT_MD}} draft.</li>
+      <li><b>A {{HOL_ADJ}} trope stack for your novella</b> &mdash; the seasonal hook + core tropes readers actually type into the search bar.</li>
+      <li><b>Your own release and marketing timeline</b> &mdash; an author-chosen release date that leaves room for editing, proofreading, formatting, cover work, and promotion.</li>
+      <li><b>A commitment you can actually keep</b> &mdash; we'll size your plan to your real writing pace, not a fantasy one.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Workshop Details</h2>
+    <div class="details-grid">
+      <div class="d"><div class="k">First class</div><div class="v">{{C1_LONG}}</div><div class="n">{{TIME_ET}} &middot; First of five classes</div></div>
+      <div class="d"><div class="k">Can't make it live?</div><div class="v">Replay of the {{C1_MD}} session</div><div class="n">{{C1_MD}} replay included for course participants; previously promised replay access will be honored</div></div>
+      <div class="d"><div class="k">Format</div><div class="v">Interactive live workshop</div><div class="n">Online &mdash; enroll through Payhip below; Premium joining instructions are coming soon</div></div>
+      <div class="d"><div class="k">Whole-course price</div><div class="v">{{PRICE}} for non-Premium members</div><div class="n">All five classes &middot; Included for Premium members</div></div>
+    </div>
+    <div class="tier-note"><b>The complete five-class course is {{PRICE}} for non-Premium members and included for Premium members.</b> Non-Premium members can enroll through the Payhip checkout below. Premium joining instructions are coming soon; Premium members do not need to purchase the course. An email inquiry does not enroll you, reserve a paid seat, or confirm payment. Premium members also retain access to the interactive {{TROPE_WORKBOOK_NAME}} and {{PLANNER_NAME}}.</div>
+  </div>
+
+  <div class="section">
+    <h2>Five Classes: We Write It Together</h2>
+    <p class="helptext">{{C1_MD}} is class one of the five-week write-along. In each class, we work on our {{BOOK}}s together, with 45 minutes of protected writing or revision and optional screen-sharing coaching with Jessica.</p>
+    <ul class="benefits">
+      <li><b>Week 1: choose your novella and start writing</b> &mdash; {{C1_WD_MD}}, {{TIME_ET}}.</li>
+      <li><b>Weeks 2&ndash;5: write, get help, and keep going</b> &mdash; Thursdays, {{REST_DATES}}, all {{TIME_ET}}. Each class is 90 minutes. Eastern means America/New_York, including after the {{CLOCK_CHANGE_MONTH}} clock change.</li>
+      <li><b>Optional coaching and progress sharing</b> &mdash; share a relevant screen window, read a short passage aloud, describe a sticking point, or keep writing privately. Our daily progress thread welcomes words, revised scenes, or minutes worked.</li>
+      <li><b>Our draft target</b> &mdash; a {{BOOK}} draft by {{DRAFT_MD}}. Our final class is {{C5_WD_MD}}, for review, revision, or help with remaining scenes.</li>
+      <li><b>Your release date is your choice</b> &mdash; allow time after drafting for revision, editing, proofreading, formatting, cover work, and platform review. There is no shared upload or release deadline.</li>
+    </ul>
+    <p class="helptext">Payhip enrollment is open for non-Premium members at {{PRICE}} one-time for the whole course. Premium members are included; their joining instructions will be posted here when available.</p>
+  </div>
+
+  <div class="section" id="studentWorkbook">
+    <h2>Your Student Workbook</h2>
+    <p>Prefer to type? Use the 18-worksheet online student workbook for project planning, all five classes, coaching prep, your work log, and next steps.</p>
+    <p style="margin:14px 0;"><a class="btn" href="student-workbook.html" style="display:inline-block;text-decoration:none;">Open the Student Workbook &rarr;</a></p>
+    <p class="helptext">Answers save in your browser on this device. Download a backup to keep a copy or move your work to another device. You can also print your completed pages.</p>
+  </div>
+
+  <div class="section" id="signupSection">
+    <h2>Sign Up for the Five-Class Course</h2>
+    <p class="helptext"><strong>{{PRICE}} one-time for the whole course</strong> for non-Premium members. Use the Payhip checkout to complete your paid enrollment.</p>
+    <div class="center" style="margin:18px 0;">
+      <a class="btn" id="checkoutLink" href="{{CHECKOUT_URL}}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;">Sign Up &mdash; {{PRICE}} One-Time &rarr;</a>
+      <p class="helptext" style="margin-top:8px;">Opens Payhip checkout in a new tab.</p>
+    </div>
+    <p><strong>Premium members: the course is included; do not purchase it again.</strong> Premium joining instructions are coming soon.</p>
+    <h3>Questions About Enrollment?</h3>
+    <p class="helptext">Use the form below to email Jessica. <strong>This is an inquiry form, not checkout or confirmed registration.</strong></p>
+
+    <form id="signupForm">
+      <div class="form-row">
+        <div>
+          <label for="fName">First name</label>
+          <input type="text" id="fName" autocomplete="given-name" required>
+        </div>
+        <div>
+          <label for="fEmail">Email</label>
+          <input type="email" id="fEmail" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="fSkool">Skool username <span class="opt">(optional)</span></label>
+          <input type="text" id="fSkool" placeholder="So we can find you in the community">
+        </div>
+        <div>
+          <label for="fTier">Membership</label>
+          <select id="fTier">
+            <option value="Non-Premium member">Non-Premium member</option>
+            <option value="Premium member">Premium member</option>
+            <option value="Not in the community yet">Not in the community yet</option>
+          </select>
+        </div>
+      </div>
+
+      <label style="margin-top:18px;">Where are you starting with your {{BOOK}}? <span class="opt">(pick any)</span></label>
+      <div class="focus-grid" id="focusGrid">
+        <label class="focus-opt"><input type="checkbox" value="New {{BOOK}} idea"><span class="fname">&#127876; I have a new {{BOOK}} idea</span></label>
+        <label class="focus-opt"><input type="checkbox" value="Partial {{BOOK}} draft"><span class="fname">&#9997; I have a partial draft</span></label>
+        <label class="focus-opt"><input type="checkbox" value="Complete {{BOOK}} draft to revise"><span class="fname">&#128214; I have a complete draft to revise</span></label>
+        <label class="focus-opt"><input type="checkbox" value="Help choosing a {{BOOK}} idea"><span class="fname">&#129300; Help me choose my {{BOOK}} idea</span></label>
+      </div>
+      <input type="hidden" id="fFocus" value="">
+
+      <div class="formerr" id="formErr">If your email app did not open, send your question to <a href="mailto:coach@theinvisiblepen.com">coach@theinvisiblepen.com</a>. An email inquiry is not enrollment or payment confirmation.</div>
+
+      <div class="center" style="margin-top:22px;">
+        <button type="submit" class="btn" id="submitBtn">Email Jessica About Enrollment &rarr;</button>
+      </div>
+    </form>
+
+    <div class="thanks" id="thanksBox">
+      <div class="big">&#127881;</div>
+      <h3>Review Your Inquiry</h3>
+      <p class="confirm">If your email app opened, review the inquiry and press <b>Send</b> when you are ready. This does not enroll you, reserve a paid seat, or confirm payment. For paid enrollment, use the Payhip checkout above. Premium members are included and do not need to purchase; their joining instructions are coming soon.</p>
+      <p>If no email window appeared, send your question to <b>coach@theinvisiblepen.com</b>.</p>
+      <p>The course starts {{C1_WD_MD}}, {{TIME_ET}}. Keep your {{BOOK}} idea or draft handy for class one.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  The Invisible Pen &middot; {{WORKSHOP_NAME}} &middot; <a href="https://cph-jessica.github.io/tip-marketing-worksheets/">Worksheet Library</a>
+</footer>
+
+<script>
+  // Toggle styling + collect picks into the hidden q4_focus field
+  document.querySelectorAll('#focusGrid .focus-opt input').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      cb.closest('.focus-opt').classList.toggle('selected', cb.checked);
+      var picks = Array.from(document.querySelectorAll('#focusGrid input:checked')).map(function(c){ return c.value; });
+      document.getElementById('fFocus').value = picks.join(', ');
+    });
+  });
+
+  var form = document.getElementById('signupForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formErr').style.display = 'none';
+    var name = document.getElementById('fName').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    var skool = document.getElementById('fSkool').value.trim();
+    var tier = document.getElementById('fTier').value;
+    var focus = document.getElementById('fFocus').value;
+    var subject = '[{{INQUIRY_TAG}}] Enrollment inquiry - ' + name;
+    var body = 'Hi Jessica! I have an enrollment question about the five-class {{BOOK}} course starting {{C1_MD}}.\r\n\r\n' +
+      'Name: ' + name + '\r\n' +
+      'Email: ' + email + '\r\n' +
+      'Skool username: ' + (skool || '(not given)') + '\r\n' +
+      'Membership: ' + tier + '\r\n' +
+      '{{BOOK}} starting point: ' + (focus || '(not picked)') + '\r\n\r\n' +
+      'I understand the full course is {{PRICE}} for non-Premium members and included for Premium members. I have a question about enrollment or Premium joining instructions. This inquiry is not payment or confirmed registration.';
+    try {
+      window.location.href = 'mailto:coach@theinvisiblepen.com'
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+      form.style.display = 'none';
+      document.getElementById('thanksBox').style.display = 'block';
+    } catch(err) {
+      document.getElementById('formErr').style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>
